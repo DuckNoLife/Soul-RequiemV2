@@ -218,6 +218,8 @@ namespace SoulRequiem.Gameplay
         private bool LoadFlags(bool loaded, SaveGame.Data save)
         {
             if (loaded) foreach (var f in save.flags) Flags.Set(f);
+            // Equipped katana must be known BEFORE ReequipWeapon() runs in Start(), otherwise Continue starts with the default sword.
+            if (loaded) WeaponRing.SetEquipped(save.weapon);
             var recalled = loaded ? null : GameSession.RecallGroup(FlagGroup);
             if (recalled != null) foreach (var f in recalled) Flags.Set(f);
             foreach (var b in GameSession.Books) Flags.Set(b);
@@ -290,7 +292,6 @@ namespace SoulRequiem.Gameplay
                 kit.maxPotions = Mathf.Clamp(save.maxPotions, 1, PlayerCombat.MaxFlaskSlots);
                 if (save.healPercent > 0f) kit.healPercent = save.healPercent;
                 kit.RefillPotions();
-                if (!string.IsNullOrEmpty(save.weapon)) WeaponRing.SetEquipped(save.weapon);
             }
             Hints.Show(string.IsNullOrEmpty(save.note) ? "Progress restored - you wake by the last fire you lit." : save.note, 3.5f);
             Debug.Log($"[Save] Loaded {save.flags.Length} flags, respawn at {respawnPoint}.");
