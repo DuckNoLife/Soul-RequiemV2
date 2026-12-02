@@ -155,3 +155,18 @@ __MACOSX.meta
 ._*
 .DS_Store
 /_tools/
+
+# Unity crash-recovery scenes and unused Tile Palette
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+/[Aa]ssets/Palettes/
+/[Aa]ssets/Palettes.meta
+# Asset packs no longer used by the game
+/[Aa]ssets/GamePackage/2D Pixel Dungeon Asset Pack v2.0*
+/[Aa]ssets/GamePackage/Free-Base 4-Direction-Male-Character-Pixel-Art*
+/[Aa]ssets/GamePackage/Free-Undead-Tileset-Top-Down-Pixel-Art*
+/[Aa]ssets/GamePackage/Free-Cursed-Land-Top-Down-Pixel-Art-Tileset*
+/[Aa]ssets/GamePackage/PlayerV1.meta
+# Tiled automapping rules (used only inside Tiled, not by Unity)
+/[Aa]ssets/GamePackage/**/[Rr]ules/
+/[Aa]ssets/GamePackage/**/[Rr]ules.meta
