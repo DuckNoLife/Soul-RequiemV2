@@ -203,7 +203,7 @@ namespace SoulRequiem.Gameplay
 
             dir.Flags.Set(Flag);
             dir.SetRespawnPoint(player.position);                      // dying before lighting a rest point: do not respawn inside the rubble
-            Hints.Show(props.GetString("after_hint", ""), 5f);
+            Hints.Say(props.GetString("after_hint", ""), 5f);
             done = true;
         }
 

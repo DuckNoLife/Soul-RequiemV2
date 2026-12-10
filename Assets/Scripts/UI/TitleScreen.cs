@@ -262,6 +262,7 @@ namespace SoulRequiem.UI
                 GameSession.NewGame();                    // static state from the previous run in this session (back to Title) must not leak into the save
                 GameSession.RestoreGroups(s.groups);      // progress of other map groups (exits back and forth / Chapters)
                 SaveGame.RequestLoad();
+                SceneTransition.HoldBlack();              // no glimpse of the map before Ren is placed at the saved point
                 SceneManager.LoadScene(s.scene);
             });
         }
@@ -273,8 +274,9 @@ namespace SoulRequiem.UI
             {
                 PlayerPrefs.DeleteKey("last_scene");
                 SaveGame.Delete();                                              // new game = delete the save
+                Onboarding.ResetAll();                                          // a new playthrough is taught again (tips, NEW chips)
                 GameSession.NewGame();                                          // clear skills / books carried from the previous run
-                if (Application.CanStreamedLevelBeLoaded(firstScene)) SceneManager.LoadScene(firstScene);
+                if (Application.CanStreamedLevelBeLoaded(firstScene)) { SceneTransition.HoldBlack(); SceneManager.LoadScene(firstScene); }   // stay black until the opening covers the map
                 else Debug.LogError($"[Title] Scene '{firstScene}' is not in Build Settings.");
             });
         }
@@ -485,6 +487,7 @@ namespace SoulRequiem.UI
                 GameSession.NewGame();
                 GameSession.RestoreGroups(groups);        // other chapters keep their progress when reached through exits
                 SaveGame.RequestLoad(d);
+                SceneTransition.HoldBlack();              // chapter openings start from black too
                 SceneManager.LoadScene(d.scene);
             });
         }

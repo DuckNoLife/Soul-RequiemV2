@@ -61,6 +61,51 @@ namespace SoulRequiem.Gameplay
         private float titleUntil;
         private GUIStyle titleStyle, subStyle;
 
+        // ---- black hold across a Title -> map load
+        // The Title fades to black, then loads the map synchronously. The new map used to be drawn for its first frames (Ren standing
+        // on the map, ~1 s while the heavy first frame loads) BEFORE StoryScenes started the opening script's own black screen, which
+        // spoiled the opening. HoldBlack keeps this persistent overlay black through the load; StoryScenes releases it once the
+        // map's "start" scene has drawn its first step (or at once with a short fade in when the map has no start scene).
+        // Pressing Play on a map scene in the Editor (or a build whose first scene is a map) never passes through the Title, so
+        // CoverFirstMap holds the black from the first rendered frame on that path too.
+        private bool holding;
+        private float holdUntil;                // realtime; restarted in OnSceneLoaded so a slow synchronous load cannot use up the timeout
+        private const float HoldTimeout = 8f;   // safety: never stay black forever if nothing releases it
+
+        /// <summary>Screen stays black from now until <see cref="ReleaseBlack"/> (or HoldTimeout seconds). Call right before SceneManager.LoadScene.</summary>
+        public static void HoldBlack()
+        {
+            var i = Get();
+            i.holding = true;
+            i.holdUntil = Time.realtimeSinceStartup + HoldTimeout;
+            i.fade = 1f;
+        }
+
+        /// <summary>Runs once, after the first scene's Awake and before its first frame is drawn. When that scene is a map
+        /// (it has a MapEncounterDirector), hold the black exactly as the Title does before loading a map; StoryScenes.Start /
+        /// Play release it (fade in, or after the opening script's first step).</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void CoverFirstMap()
+        {
+            if (FindFirstObjectByType<MapEncounterDirector>() != null) HoldBlack();
+        }
+
+        /// <summary>End a <see cref="HoldBlack"/>: seconds = 0 removes the black at once (something else already covers the screen),
+        /// otherwise fades the map in. Does nothing when no hold is active (normal map changes keep their own fades).</summary>
+        public static void ReleaseBlack(float seconds)
+        {
+            if (inst == null || !inst.holding) return;
+            inst.holding = false;
+            if (seconds <= 0f || Busy) { if (!Busy) inst.fade = 0f; return; }
+            inst.StartCoroutine(inst.FadeHoldOut(seconds));
+        }
+
+        private IEnumerator FadeHoldOut(float seconds)
+        {
+            for (float t = 0f; t < seconds && !holding && !Busy; t += Time.unscaledDeltaTime) { fade = 1f - t / seconds; yield return null; }
+            if (!holding && !Busy) fade = 0f;
+        }
+
         private static SceneTransition Get()
         {
             if (inst != null) return inst;
@@ -122,7 +167,7 @@ namespace SoulRequiem.Gameplay
                                 bool quakeOn, string arriveTitle, string arriveSubtitle)
         {
             Busy = true;
-            quake = quakeOn;
+            quake = false;   // map changes never shake the screen any more (design choice); quakeOn kept so callers / Tiled `quake` stay valid
             string scene = SceneName(target);
             SetControl(player, false);
             Hints.Show(departText, 3f);
@@ -146,6 +191,7 @@ namespace SoulRequiem.Gameplay
 
         private void OnSceneLoaded(Scene s, LoadSceneMode mode)
         {
+            if (holding) holdUntil = Time.realtimeSinceStartup + HoldTimeout;   // count the timeout from the end of the load
             if (!Busy) return;
             StartCoroutine(Arrive());
         }
@@ -203,6 +249,7 @@ namespace SoulRequiem.Gameplay
         private void OnGUI()
         {
             GUI.depth = -1000;
+            if (holding && Time.realtimeSinceStartup > holdUntil) ReleaseBlack(0.4f);
             if (fade > 0.001f)
             {
                 var c = GUI.color;

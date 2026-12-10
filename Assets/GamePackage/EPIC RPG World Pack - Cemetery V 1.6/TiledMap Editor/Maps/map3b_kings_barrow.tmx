@@ -1586,7 +1586,6 @@
   <object id="5342" gid="4978" x="1664" y="1665.28" width="32" height="27"/>
   <object id="5344" gid="4978" x="1888" y="1665.28" width="32" height="27"/>
   <object id="5346" name="x2_arch" gid="4997" x="478" y="1857" width="68" height="87"/>
-  <object id="5352" name="kings_censer" gid="4999" x="433.5" y="2065.6" width="29" height="38"/>
   <object id="5386" gid="4715" x="464" y="1395.2" width="64" height="96"/>
   <object id="5388" gid="4716" x="672" y="1395.2" width="64" height="96"/>
   <object id="5390" gid="4979" x="96" y="1368" width="32" height="22"/>
@@ -1637,7 +1636,7 @@
     <property name="zone_id" value="x2"/>
    </properties>
   </object>
-  <object id="5355" name="x3" type="zone" x="64" y="1344" width="704" height="288">
+  <object id="5355" name="x12" type="zone" x="64" y="1344" width="704" height="288">
    <properties>
     <property name="ambient" type="float" value="0.18"/>
     <property name="ambient_color" value="#7f8fb8"/>
@@ -1646,7 +1645,7 @@
     <property name="optional" type="bool" value="true"/>
     <property name="title" value="The Drowned Muster"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
   </object>
   <object id="5402" name="x6" type="zone" x="128" y="416" width="128" height="704">
@@ -1763,7 +1762,7 @@
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
    <point/>
   </object>
@@ -1771,7 +1770,7 @@
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
    <point/>
   </object>
@@ -1779,7 +1778,7 @@
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
    <point/>
   </object>
@@ -1787,7 +1786,7 @@
    <properties>
     <property name="enemy" value="Grave_Worm"/>
     <property name="wave" type="int" value="2"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
    <point/>
   </object>
@@ -1795,7 +1794,7 @@
    <properties>
     <property name="enemy" value="Grave_Worm"/>
     <property name="wave" type="int" value="2"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
    <point/>
   </object>
@@ -1803,7 +1802,7 @@
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="2"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
    <point/>
   </object>
@@ -1821,15 +1820,6 @@
   <properties>
    <property name="unity:IsTrigger" type="bool" value="true"/>
   </properties>
-  <object id="4512" name="kings_relic" type="pickup" x="416" y="2016" width="64" height="64">
-   <properties>
-    <property name="flag" value="f_upgrade_burn"/>
-    <property name="hint_text" value="The King's Censer. Earthshatter now burns away a wider pool of tainted Ether."/>
-    <property name="item" value="flag"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="x2"/>
-   </properties>
-  </object>
   <object id="4513" name="x2_climb" type="exit" x="134.4" y="1907.2" width="83.2" height="32">
    <properties>
     <property name="arrive_at" value="118.6,79.2"/>
@@ -1937,7 +1927,7 @@
     <property name="collider_kind" value="gate"/>
     <property name="locked_say" value="The door is barred from this side. Not while the dead still walk the hall."/>
     <property name="starts_closed" type="bool" value="true"/>
-    <property name="zone_id" value="x3"/>
+    <property name="zone_id" value="x12"/>
    </properties>
   </object>
   <object id="5357" name="x3_door" type="gate_visual" gid="4994" x="158" y="1345" width="68" height="87">
@@ -2742,28 +2732,6 @@
     <property name="mechanic" value="light"/>
     <property name="off_when" value="x2_rubble_broken"/>
     <property name="radius" type="float" value="2.2"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-   </properties>
-  </object>
-  <object id="5353" name="kings_censer_toggle" type="toggle" x="80" y="2160" width="32" height="32">
-   <properties>
-    <property name="hide_objects" value="kings_censer"/>
-    <property name="mechanic" value="toggle"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="when" value="f_upgrade_burn"/>
-   </properties>
-  </object>
-  <object id="5354" name="kings_censer_glow" type="light" x="448" y="2044.8" width="32" height="32">
-   <properties>
-    <property name="anim" value="pulse"/>
-    <property name="anim_amount" type="float" value="0.2"/>
-    <property name="anim_speed" type="float" value="0.5"/>
-    <property name="color" value="#ffd27a"/>
-    <property name="intensity" type="float" value="0.6"/>
-    <property name="light" value="torch"/>
-    <property name="mechanic" value="light"/>
-    <property name="off_when" value="f_upgrade_burn"/>
-    <property name="radius" type="float" value="1.5"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
    </properties>
   </object>

@@ -50,7 +50,7 @@ namespace SoulRequiem.Gameplay
         {
             yield return new WaitForSeconds(2.7f);
             if (ai != null && !ai.Health.IsDead)
-                Hints.Show("Its Ether hide turns steel. Strike a glowing valve on the north wall - cold water breaks it.", 5f);
+                Hints.Say("Its Ether hide turns steel. Strike a glowing valve on the north wall - cold water breaks it.", 5f);
         }
 
         // ------------------------------------------------------------------ phase 1: butt
@@ -126,7 +126,7 @@ namespace SoulRequiem.Gameplay
             {
                 Vector2 at = (Vector2)transform.position + dir * 0.35f;
                 Impact(at, dir, rubbleCount, true);
-                if (!wallHinted) { wallHinted = true; Hints.Show("The wall barely slows it. Use the water.", 2.5f); }
+                if (!wallHinted) { wallHinted = true; Hints.Say("The wall barely slows it. Use the water.", 2.5f); }
                 ai.PlayState("ChargeRecover");
                 yield return ai.WaitFor(0.3f);
                 ai.PlayState("Hit");
@@ -147,7 +147,7 @@ namespace SoulRequiem.Gameplay
             if (!rampHinted)
             {
                 rampHinted = true;
-                Hints.Show("The Ram goes berserk and will not stop! Only the water can bring it down.", 4f);
+                Hints.Say("The Ram goes berserk and will not stop! Only the water can bring it down.", 4f);
             }
             // short opening wind-up, facing Ren
             ai.Desired = Vector2.zero;
@@ -237,7 +237,7 @@ namespace SoulRequiem.Gameplay
             absorbed = 0;
             StartCoroutine(Steam());
             CameraFollow.KickMain(slide == default ? Vector2.down : slide, 0.1f, 0.3f);
-            if (!quenchHinted) { quenchHinted = true; Hints.Show("Steam hisses off its hide - the Ram is down! Strike now!", 3f); }
+            if (!quenchHinted) { quenchHinted = true; Hints.Say("Steam hisses off its hide - the Ram is down! Strike now!", 3f); }
             ai.PlayState("ChargeRecover");
             yield return ai.WaitFor(0.2f);
             ai.Desired = Vector2.zero;
@@ -245,7 +245,7 @@ namespace SoulRequiem.Gameplay
             yield return ai.Flash(ai.InPhase2 ? quenchStunP2 : quenchStun, new Color(0.7f, 0.9f, 1f));
             stunnedByWater = false;
             soakedUntil = Time.time + soakedTime;
-            if (!soakHinted) { soakHinted = true; Hints.Show("Soaked through - its hide can't shield it for a while!", 3f); }
+            if (!soakHinted) { soakHinted = true; Hints.Say("Soaked through - its hide can't shield it for a while!", 3f); }
             ai.PlayState("Idle");
         }
 

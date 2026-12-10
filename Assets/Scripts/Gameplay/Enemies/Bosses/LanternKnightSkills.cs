@@ -236,7 +236,7 @@ namespace SoulRequiem.Gameplay
             ai.Desired = Vector2.zero;
             ai.FaceX(ai.DirToPlayer.x);
             ai.PlayState("Vow");
-            Hints.Show("The Lantern Knight swears a vow. Break it!", 2f);
+            Hints.Say("The Lantern Knight swears a vow. Break it!", 2f);
             BossJuice.Cast(ai.Health, "Vow of the Lantern", Gold, vowTime);               // cast bar = time left to break the oath
             var vowGlow = BossJuice.Light(transform.position, Gold, 1.6f, 1.1f, 0f, transform);
             var sigil = SpriteVfx.SpawnAttached("m3_lk_sigil", transform, VfxScale, Layer, Order - 1, 10f, vowTime);

@@ -21,11 +21,23 @@ namespace SoulRequiem.Visual
 {
     public static class DepthEffectsBoot
     {
+        // The component lives in the scene (not DontDestroyOnLoad: it caches that map's renderers), so it must be created again for
+        // EVERY loaded scene - Title -> map, map -> map, Chapters. Creating it only for the first scene left every later map without
+        // the see-through fade and blob shadows.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            if (Object.FindFirstObjectByType<DepthEffects>() == null)
-                new GameObject("DepthEffects").AddComponent<DepthEffects>();
+            Ensure(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += (s, mode) => Ensure(s);
+        }
+
+        static void Ensure(UnityEngine.SceneManagement.Scene scene)
+        {
+            foreach (var d in Object.FindObjectsByType<DepthEffects>(FindObjectsSortMode.None))
+                if (d != null && d.gameObject.scene == scene) return;
+            var go = new GameObject("DepthEffects");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, scene);
+            go.AddComponent<DepthEffects>();
         }
     }
 

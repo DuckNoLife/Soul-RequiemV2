@@ -50,7 +50,7 @@ namespace SoulRequiem.Gameplay
                 if (!announced)
                 {
                     announced = true;
-                    Hints.Show(Str("hint", "The dead are mustering. Hold the hall until the last rank has passed. Rolling will not save you - find the gap."), 3.5f);
+                    Hints.Say(Str("hint", "The dead are mustering. Hold the hall until the last rank has passed. Rolling will not save you - find the gap."), 3.5f);
                 }
             }
             float now = Time.time;

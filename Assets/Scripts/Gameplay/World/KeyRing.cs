@@ -91,7 +91,7 @@ namespace SoulRequiem.Gameplay
             { var ki = Find(id); SoulRequiem.Core.Sfx.Play2D(ki != null && ki.kind == "Document" ? "pickup_note" : "pickup_item"); }   // sound
             if (!announce) return;
             string msg = string.IsNullOrEmpty(text) ? $"Obtained: {NameOf(id)}." : text;
-            Hints.Show(msg + "  [Inventory]", Mathf.Max(4f, msg.Length / 16f));
+            Hints.Say(msg + "  [Inventory]", Mathf.Max(4f, msg.Length / 16f));
         }
 
         /// <summary>Ren says a line (locked door / chest...): speech above his head.</summary>
@@ -99,6 +99,27 @@ namespace SoulRequiem.Gameplay
         {
             if (player == null || string.IsNullOrEmpty(line)) return;
             SpeechBubble.Show(player.position + new Vector3(0f, 0.8f, 0f), line, seconds).Follow(player);
+        }
+
+        private static Transform spokenPlayer;
+
+        /// <summary>Hints.Say (Core) -> Ren speaks the line here. Hooked once per play session before the first scene loads;
+        /// the player is looked up lazily (cached, refreshed after a scene change). No player (Title screen) -> the line is dropped.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void HookSpokenHints()
+        {
+            Hints.Spoken -= OnSpoken;   // Enter Play Mode without a domain reload keeps statics -> never subscribe twice
+            Hints.Spoken += OnSpoken;
+        }
+
+        private static void OnSpoken(string line, float seconds)
+        {
+            if (spokenPlayer == null)
+            {
+                var pc = Object.FindFirstObjectByType<PlayerController>();
+                spokenPlayer = pc != null ? pc.transform : null;
+            }
+            Say(spokenPlayer, line, seconds);
         }
     }
 }

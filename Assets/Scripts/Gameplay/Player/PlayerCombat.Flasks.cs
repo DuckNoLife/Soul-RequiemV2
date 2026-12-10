@@ -3,13 +3,14 @@ using UnityEngine;
 namespace SoulRequiem.Gameplay
 {
     /// <summary>
-    /// Ren's HEALING FLASKS. Default 3 slots, at most MaxFlaskSlots (5) for the whole game: Hob's chest (Map 1) +1, Odo's chest (Map 2) +1.
+    /// Ren's HEALING FLASKS. Default 3 slots, at most MaxFlaskSlots (4) for the whole game: the only extra slot is Hob's chest (Map 1) +1.
+    /// Older saves holding 5 slots are clamped to 4 on load (MapEncounterDirector / GameSession use the same cap).
     /// Drinking: PlayerFlask. Heal amount: healPercent (Inspector).
     /// Picking up a flask when full: MapTriggerHandler refuses (FlasksFull).
     /// </summary>
     public partial class PlayerCombat
     {
-        public const int MaxFlaskSlots = 5;
+        public const int MaxFlaskSlots = 4;   // design cap: Ren never carries more than 4 flasks
 
         public int Potions => potions;
         public bool FlasksFull => potions >= maxPotions;

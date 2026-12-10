@@ -118,7 +118,7 @@ namespace SoulRequiem.Gameplay
             g.transform.localScale = new Vector3(1.15f, 1.15f, 1f);
             var b = new RollBall { t = g.transform, sr = sr, v = dir.normalized * Float("roll_speed", 2.6f), born = Time.time };
             rollers.Add(b);
-            if (!rollHinted) { rollHinted = true; Hints.Show("Strike a rolling snowball to send it back at a fallen hand!", 3f); }
+            if (!rollHinted) { rollHinted = true; Hints.Say("Strike a rolling snowball to send it back at a fallen hand!", 3f); }
             float nextTrail = 0f;
             while (!aborted && !b.dead && b.t != null)
             {

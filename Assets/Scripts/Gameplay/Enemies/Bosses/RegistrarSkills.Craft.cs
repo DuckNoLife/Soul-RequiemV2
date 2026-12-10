@@ -34,7 +34,7 @@ namespace SoulRequiem.Gameplay
             busyAnim = true;
             ai.PlayState("Attack");
             Sfx.Play("cs_page", Pos, 0.8f);
-            if (!taughtCranes) { taughtCranes = true; Hints.Show("Paper cranes hunt you for a moment, then veer off. Sidestep late — or cut them down.", 3.2f); }
+            if (!taughtCranes) { taughtCranes = true; Hints.Say("Paper cranes hunt you for a moment, then veer off. Sidestep late — or cut them down.", 3.2f); }
             var spots = new List<Vector2>();
             for (int i = 0; i < books; i++) spots.Add(CraneBookSpot(spots));
             for (int i = 0; i < books && !Halt; i++)
@@ -307,7 +307,7 @@ namespace SoulRequiem.Gameplay
         {
             busyAnim = true;
             ai.PlayState("Attack");
-            if (!taughtEraser) { taughtEraser = true; Hints.Show("The eraser wipes away everything he wrote — even his own creatures.", 3.2f); }
+            if (!taughtEraser) { taughtEraser = true; Hints.Say("The eraser wipes away everything he wrote — even his own creatures.", 3.2f); }
             // eraser: object origin = the TIP pressed on the paper; the child sprite is placed so its bottom (worn end) sits on the origin
             var er = new GameObject("eraser");
             if (root != null) er.transform.SetParent(root, false);

@@ -108,7 +108,7 @@ namespace SoulRequiem.Gameplay
             if (mm == null) return;
             bool any = false;
             foreach (var c in mm.Crystals()) if (c.Now == CrystalPillarMechanism.State.Dormant) { c.Release(); any = true; }
-            if (any) Hints.Show("The crystals blaze free - attune to what remains [T]!", 3f);
+            if (any) Hints.Say("The crystals blaze free - attune to what remains [T]!", 3f);
         }
 
         protected override void OnDisable()

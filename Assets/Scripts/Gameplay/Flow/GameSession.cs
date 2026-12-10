@@ -160,7 +160,7 @@ namespace SoulRequiem.Gameplay
             var kit = player.GetComponent<PlayerCombat>();
             if (kit != null)
             {
-                if (MaxPotions > 0) kit.maxPotions = Mathf.Min(PlayerCombat.MaxFlaskSlots, Mathf.Max(kit.maxPotions, MaxPotions));   // capped at 5 slots
+                if (MaxPotions > 0) kit.maxPotions = Mathf.Min(PlayerCombat.MaxFlaskSlots, Mathf.Max(kit.maxPotions, MaxPotions));   // capped at MaxFlaskSlots (4)
                 kit.SetPotions(Potions);
             }
             HasCarry = false;

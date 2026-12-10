@@ -37,11 +37,11 @@ namespace SoulRequiem.Gameplay
             for (int k = 0; k < 3 && !aborted; k++)
             {
                 // each volley — light ring flash at the muzzle + gold light + light shake; holy lances glow and break into a gold light ring
-                Fx("abs_ice_shatter", from, 1.1f, Order + 4, 22f, new Color(1f, 0.9f, 0.55f));
+                Fx("holy_crack", from, 1.1f, Order + 4, 22f, new Color(1f, 0.9f, 0.55f));
                 FlashLight(from, Sun, 2.4f, 1.6f, 0.25f);
                 Shake(1);
                 foreach (var o in offs)
-                    BigShot("abs_sunlance2", from, Rot(aim, o) * 8.5f, Sun, 1f, 9f, 0.13f, 1.6f, "abs_ice_shatter", 0.8f, new Color(1f, 0.9f, 0.55f));
+                    BigShot("abs_sunlance2", from, Rot(aim, o) * 8.5f, Sun, 1f, 9f, 0.13f, 1.6f, "holy_crack", 0.8f, new Color(1f, 0.9f, 0.55f));
                 yield return Wait(0.14f);
             }
             abs.Play("idle", 5f);
@@ -59,7 +59,7 @@ namespace SoulRequiem.Gameplay
                 const int N = 22;
                 float a0 = gapAt + r * 180f;
                 Sfx.Play("shockwave", abs.Pos, 0.55f);
-                Fx("abs_ice_shatter", abs.Body, 2f, Order + 3, 20f, new Color(1f, 0.92f, 0.6f));
+                Fx("holy_crack", abs.Body, 2f, Order + 3, 20f, new Color(1f, 0.92f, 0.6f));
                 Fx("abs_charge2", abs.Body, 1f, Order + 3, 40f, Sun);
                 FlashLight(abs.Body, Sun, 3.2f, 1.8f, 0.4f);
                 Shake(1);
@@ -70,7 +70,7 @@ namespace SoulRequiem.Gameplay
                     Vector2 d = Rot(Vector2.right, ang);
                     var b = Shot("abs_light_orb", abs.Body + d * 0.35f, d * 1.75f, Color.white, 1f, 9f, 0.13f, 6.5f);
                     b.stopOnWalls = true;
-                    b.popFx = "abs_ice_shatter"; b.popScale = 0.6f; b.popTint = new Color(1f, 0.9f, 0.55f);
+                    b.popFx = "holy_crack"; b.popScale = 0.6f; b.popTint = new Color(1f, 0.9f, 0.55f);
                     if (i % 3 == 0) b.Glow(Sun, 0.8f, 0.8f);
                 }
                 yield return Wait(0.95f);

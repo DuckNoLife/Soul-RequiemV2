@@ -134,6 +134,7 @@ namespace SoulRequiem.Gameplay
         /// <summary>The bullet GLOWS onto the floor + Ren (child Light2D) — big bullets (lances, orbs) stay readable in the dark hall.</summary>
         public HallBullet Glow(Color c, float radius, float intensity)
         {
+            if (!FxLightBudget.TryTake(gameObject, FxLightBudget.Kind.Bullet)) return this;   // cap on effect lights (FxLightBudget): sprite stays visible
             var go = new GameObject("HallBullet Glow");
             go.transform.SetParent(transform, false);
             var l = go.AddComponent<UnityEngine.Rendering.Universal.Light2D>();

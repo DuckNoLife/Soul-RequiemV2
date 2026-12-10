@@ -14,8 +14,9 @@ namespace SoulRequiem.Gameplay
     /// </summary>
     internal sealed partial class MapTriggerHandler
     {
-        /// <summary>Skills inside a scroll (item skill_scroll) not yet picked up -> a new playthrough starts WITHOUT that skill
-        /// (Map 1: Earthshatter / slot F learned from Hob's chest). Carried over from the previous map (GameSession) -> kept.</summary>
+        /// <summary>Skills inside a scroll (item skill_scroll) not yet picked up -> a new playthrough starts WITHOUT that skill.
+        /// Carried over from the previous map (GameSession) -> kept.</summary>
+        /// <remarks>Rest gifts not yet received (checkpoint `gift_skill` + `gift_flag`, see TakeRestGift) are locked the same way.</remarks>
         public void ApplyScrollLocks()
         {
             if (GameSession.HasLoadout) return;
@@ -24,15 +25,41 @@ namespace SoulRequiem.Gameplay
             bool changed = false;
             foreach (var t in triggers)
             {
-                if (t.type != MapSchema.ObjectType.Pickup || t.props.GetString(MapSchema.Prop.Item, "") != "skill_scroll") continue;
-                if (director.Flags.HasAll(t.props.GetString(MapSchema.Prop.Flag, "?"))) continue;
-                var s = PlayerLoadout.Find(t.props.GetString(MapSchema.Prop.SkillId, ""));
+                string skillId, flag;
+                if (t.type == MapSchema.ObjectType.Pickup && t.props.GetString(MapSchema.Prop.Item, "") == "skill_scroll")
+                { skillId = t.props.GetString(MapSchema.Prop.SkillId, ""); flag = t.props.GetString(MapSchema.Prop.Flag, "?"); }
+                else if (t.type == MapSchema.ObjectType.Checkpoint && t.props.GetString("gift_skill", "").Length > 0)
+                { skillId = t.props.GetString("gift_skill", ""); flag = t.props.GetString("gift_flag", "?"); }
+                else continue;
+                if (director.Flags.HasAll(flag)) continue;
+                var s = PlayerLoadout.Find(skillId);
                 if (s == null) continue;
                 lo.owned.Remove(s);
                 for (int i = 0; i < PlayerLoadout.SlotCount; i++) if (lo.slots[i] == s) lo.slots[i] = null;
                 changed = true;
             }
             if (changed) lo.NotifyChanged();
+        }
+
+        /// <summary>REST GIFT: a checkpoint with `gift_skill` (SkillDefinition id) + `gift_flag` hands Ren that mantra the first time he rests there
+        /// (Map 1: Earthshatter at the Brookside campfire `z0_fire`). Called when [T] Rest is pressed: RequiemMenus.Update -> MapEncounterDirector.TakeRestGift.
+        /// Learned WITHOUT auto-equip - OnboardingCoach's MANTRAS [L] screen then leads to the Mantra panel drag lesson (RequiemMenus.Rest).
+        /// `at` = where the scroll pops from (top of the flame), `say` = Ren's line (`gift_say`). Null when there is nothing (left) to give.</summary>
+        public SkillDefinition TakeRestGift(out Vector2 at, out string say)
+        {
+            at = default; say = "";
+            var t = CheckpointUnderPlayer();
+            if (t == null) return null;
+            string id = t.props.GetString("gift_skill", ""), flag = t.props.GetString("gift_flag", "");
+            if (id.Length == 0 || flag.Length == 0 || director.Flags.HasAll(flag)) return null;
+            var s = PlayerLoadout.Find(id);
+            var lo = director.Player != null ? director.Player.GetComponent<PlayerLoadout>() : null;
+            if (s == null || lo == null) return null;
+            director.Flags.Set(flag);
+            lo.Unlock(s, false);                                           // OnboardingCoach -> MANTRAS [L] screen -> Mantra panel drag lesson
+            at = shrines.TryGetValue(t, out var sh) && sh != null && sh.TryFlameBounds(out var fb) ? new Vector2(fb.center.x, fb.max.y) : t.rect.center;
+            say = t.props.GetString("gift_say", "");
+            return s;
         }
 
         /// <summary>EVERY pickup = come close and press T. Button text: `verb` (default "Take"), range `range`
@@ -114,8 +141,18 @@ namespace SoulRequiem.Gameplay
         {
             var player = director.Player;
             var bodySr = player != null ? player.GetComponentInChildren<SpriteRenderer>() : null;
-            PickupPop.Launch(new Vector2(t.rect.center.x, t.rect.center.y + 0.15f), player, item,
+            PickupPop.Launch(new Vector2(t.rect.center.x, t.rect.center.y + 0.15f), player, item == "flask_slot" ? "potion" : item,   // a spare flask looks like a flask
                              bodySr != null ? bodySr.sortingLayerID : 0, (bodySr != null ? bodySr.sortingOrder : 2) + 6);
+        }
+
+        /// <summary>Gold pickup glint (Resources/VFX/pickup_glint, PixelLab) on Ren's chest, drawn over his body.</summary>
+        private void GlintOnPlayer()
+        {
+            var player = director.Player;
+            if (player == null) return;
+            var bodySr = player.GetComponentInChildren<SpriteRenderer>();
+            SpriteVfx.Spawn("pickup_glint", (Vector2)player.position + Vector2.up * 0.35f, 1f,
+                            bodySr != null ? bodySr.sortingLayerID : 0, (bodySr != null ? bodySr.sortingOrder : 2) + 6, false, 15f, false);
         }
 
         private void OnPickup(MapTrigger t)
@@ -135,7 +172,7 @@ namespace SoulRequiem.Gameplay
             if (!flags.HasAll(t.props.GetString(MapSchema.Prop.Requires, "")))
             {
                 string locked = t.props.GetString(MapSchema.Prop.LockedText, "");
-                if (!string.IsNullOrEmpty(locked)) Hints.Show(locked, 2.5f);
+                if (!string.IsNullOrEmpty(locked)) Hints.Say(locked, 2.5f);
                 return;
             }
             // flask already full -> do not pick up the flask yet, leave it to come back for later
@@ -144,7 +181,7 @@ namespace SoulRequiem.Gameplay
                 var pk = director.Player.GetComponent<PlayerCombat>();
                 if (pk != null && pk.FlasksFull)
                 {
-                    if (Time.unscaledTime >= fullHintAt) { fullHintAt = Time.unscaledTime + 3f; Hints.Show("Your flasks are already full. Leave it for later.", 2.5f); }
+                    if (Time.unscaledTime >= fullHintAt) { fullHintAt = Time.unscaledTime + 3f; Hints.Say("Your flasks are already full. Leave it for later.", 2.5f); }
                     return;
                 }
             }
@@ -154,7 +191,8 @@ namespace SoulRequiem.Gameplay
             if (pickupMarker.TryGetValue(t, out var markObj) && markObj != null) UnityEngine.Object.Destroy(markObj);
             var player = director.Player;
             string item = t.props.GetString(MapSchema.Prop.Item, "potion");
-            if (containerPickups.Contains(t)) PopFromContainer(t, item);   // item pops out of the chest just opened
+            if (containerPickups.Contains(t)) PopFromContainer(t, item);   // item pops out of the chest just opened (PickupPop ends with the glint)
+            else GlintOnPlayer();                                           // loose item on the ground: the same gold glint on Ren
             switch (item)
             {
                 case "potion":
@@ -171,7 +209,7 @@ namespace SoulRequiem.Gameplay
                     break;
                 case "flag":
                     flags.Set(t.props.GetString(MapSchema.Prop.Flag, t.name));
-                    Hints.Show(t.props.GetString(MapSchema.Prop.HintText, "You picked something up."), 4.5f);
+                    Hints.Say(t.props.GetString(MapSchema.Prop.HintText, "You picked something up."), 4.5f);
                     string pickSay = t.props.GetString("say", "");     // Ren says a line on pickup (e.g. Grok's tusk: a promise to bring it to the village)
                     if (!string.IsNullOrEmpty(pickSay) && player != null)
                         SpeechBubble.Show(player.position + new Vector3(0f, 0.82f, 0f), pickSay, 3f).Follow(player);
@@ -189,9 +227,9 @@ namespace SoulRequiem.Gameplay
                     if (!string.IsNullOrEmpty(skillHide)) HideMapObject(skillHide);
                     string skillFlag = t.props.GetString(MapSchema.Prop.Flag, "");   // e.g. the Eye relic -> turn off the light at the pickup spot
                     if (!string.IsNullOrEmpty(skillFlag)) flags.Set(skillFlag);
-                    Hints.Show(t.props.GetString(MapSchema.Prop.HintText, "A new mantra. Press {mantras} to attune it."), 4.5f);
+                    Hints.Say(t.props.GetString(MapSchema.Prop.HintText, "A new mantra."), 4.5f);   // how to attune it: OnboardingCoach NEW MANTRA card
                     break;
-                case "skill_scroll":   // skill scroll + 1 flask (Hob's chest): learn the skill, equip it in the first empty slot (F)
+                case "skill_scroll":   // skill scroll (+ `potions` flask slots): learn the skill, equip it in the first empty slot
                     var slo = player.GetComponent<PlayerLoadout>();
                     if (slo != null) slo.Unlock(t.props.GetString(MapSchema.Prop.SkillId, ""));
                     var sck = player.GetComponent<PlayerCombat>();
@@ -200,19 +238,26 @@ namespace SoulRequiem.Gameplay
                     if (!string.IsNullOrEmpty(scrollFlag)) flags.Set(scrollFlag);
                     string learn = t.props.GetString("learn_flag", "");
                     if (!string.IsNullOrEmpty(learn)) flags.Set(learn);
-                    Hints.Show(t.props.GetString(MapSchema.Prop.HintText, "A mantra scroll. You learned a new mantra."), 6f);
+                    Hints.Say(t.props.GetString(MapSchema.Prop.HintText, "A mantra scroll. You learned a new mantra."), 6f);
+                    break;
+                case "flask_slot":   // a spare flask (Hob's chest, Map 1): +`potions` flask slots (capped at PlayerCombat.MaxFlaskSlots), filled at once
+                    var fsk = player.GetComponent<PlayerCombat>();
+                    if (fsk != null) fsk.AddFlaskSlots(t.props.GetInt("potions", 1));
+                    string slotFlag = t.props.GetString(MapSchema.Prop.Flag, "");
+                    if (!string.IsNullOrEmpty(slotFlag)) flags.Set(slotFlag);
+                    Hints.Say(t.props.GetString(MapSchema.Prop.HintText, "A spare flask. One more drink between fires."), 4.5f);
                     break;
                 case "flask_upgrade":   // each drink heals an extra 15% HP + 1 flask charge
                     var ck = player.GetComponent<PlayerCombat>();
                     if (ck != null) { ck.healPercent = Mathf.Min(0.8f, ck.healPercent + 0.15f); ck.AddPotion(1); }
-                    Hints.Show(t.props.GetString(MapSchema.Prop.HintText, "An old miner's copper flask. Every drink now heals more."), 4.5f);
+                    Hints.Say(t.props.GetString(MapSchema.Prop.HintText, "An old miner's copper flask. Every drink now heals more."), 4.5f);
                     string flaskFlag = t.props.GetString(MapSchema.Prop.Flag, "");   // e.g. z2b_flask_taken -> the chest opens
                     if (!string.IsNullOrEmpty(flaskFlag)) flags.Set(flaskFlag);
                     break;
                 case "green_tonic":   // the healer's blue potion - cures poison
                     var hp = player.GetComponent<Health>();
                     if (hp != null) hp.CurePoison();
-                    Hints.Show(t.props.GetString(MapSchema.Prop.HintText, "A green tonic. It burns the goblin poison out of your blood."), 4.5f);
+                    Hints.Say(t.props.GetString(MapSchema.Prop.HintText, "A green tonic. It burns the goblin poison out of your blood."), 4.5f);
                     break;
                 case "weapon":   // picked up a katana -> weapon rack (inventory ▸ Weapons), NOT equipped automatically
                     WeaponRing.Give(flags, t.props.GetString("weapon_id", ""), t.props.GetString(MapSchema.Prop.HintText, ""));
@@ -224,7 +269,7 @@ namespace SoulRequiem.Gameplay
                     break;
                 case "skill_book":
                     flags.Set("book_" + t.props.GetString(MapSchema.Prop.Book, t.name));
-                    Hints.Show(t.props.GetString(MapSchema.Prop.HintText, "You found a book of mantras."), 5f);
+                    Hints.Say(t.props.GetString(MapSchema.Prop.HintText, "You found a book of mantras."), 5f);
                     HideMapObject(t.name + "_book");
                     break;
             }

@@ -710,16 +710,6 @@
        <property name="unity:IsTrigger" type="bool" value="true"/>
     </properties>
   </object>
-  <object id="27" name="oswin_board" type="note" x="288.0" y="499.2" width="44.8" height="44.8">
-    <properties>
-       <property name="mechanic" value="note"/>
-       <property name="range" type="float" value="1.2"/>
-       <property name="text" value="Scratched into the board with a nail, the letters gone grey with age.\n\nDEEP VEIN - SHUT.\n\nNot for the copper. The copper ran out years back. Shut for the green, and for what's past it.\n\nSomething down there counts your steps. You walk, it clicks. You stand, it stops. I stood a long time.\n\n- O."/>
-       <property name="title" value="A Board by the West Tunnel"/>
-       <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="prompt_at" value="9.70,14.56"/>
-   </properties>
-  </object>
   <object id="35" name="seam_pool_0" type="hazard" x="77.4" y="303.4" width="107.5" height="48.6">
     <properties>
        <property name="dps_percent" type="float" value="6"/>

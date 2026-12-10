@@ -153,7 +153,7 @@ namespace SoulRequiem.Gameplay
             Sfx.Play("ward_break", head, 0.7f);
             var burst = SpriteVfx.Spawn("abs_charge", head, 1.4f, Layer, Order + 3, false, 30f, false);
             if (burst != null) burst.Tint(ec);
-            SpriteVfx.Spawn("duo_ice_burst", head, 0.6f, Layer, Order + 3, false, 16f, false);
+            SpriteVfx.Spawn("holy_crack", head, 0.8f, Layer, Order + 3, false, 16f, false);      // the lamp glass breaks (any element)
             CameraFollow.KickMain(Vector2.down, 0.06f, 0.22f);
             abs.Flash(ec, 0.6f);
             int n = BrokenCount();

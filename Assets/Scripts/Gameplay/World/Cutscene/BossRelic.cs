@@ -83,7 +83,7 @@ namespace SoulRequiem.Gameplay
             if (lo != null) lo.Unlock(p.GetString("relic_skill", ""));
             dir.Flags.Set(FlagOf(p));
             // NO NEW MANTRA tutorial pause after the relic scene (wrong moment right after a boss kill) -> new_mantra is not set
-            if (!fresh) Hints.Show(p.GetString("relic_hint", "A relic has joined your mantras."), 5f);
+            if (!fresh) Hints.Say(p.GetString("relic_hint", "A relic has joined your mantras."), 5f);
         }
 
         private IEnumerator Run(EnemyAI boss, SuperCustomProperties p)
@@ -182,7 +182,7 @@ namespace SoulRequiem.Gameplay
             StartCoroutine(Flash(player, at, col, psr));
             SoulRequiem.Core.Sfx.Play2D("new_mantra"); // sound
             Grant(p, true);
-            Hints.Show(p.GetString("relic_hint", "The relic sinks into you. New mantras stir in your blood."), 4.5f);
+            Hints.Say(p.GetString("relic_hint", "The relic sinks into you. New mantras stir in your blood."), 4.5f);
             if (cam != null) { cam.focusSharpness = 3f; cam.Release(); }
             for (float t = 0f; t < 1.1f && !skip; t += Time.deltaTime) yield return null;
             skip = false;

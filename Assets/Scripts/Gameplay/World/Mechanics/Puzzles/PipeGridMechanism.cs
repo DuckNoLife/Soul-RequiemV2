@@ -111,7 +111,7 @@ namespace SoulRequiem.Gameplay
         {
             if (bolted[i])
             {
-                Hints.Show("This joint is bolted fast.", 1.5f);
+                Hints.Say("This joint is bolted fast.", 1.5f);
                 if (cells[i] != null) Ctx.Run(Nudge(cells[i].transform));
                 return;
             }
@@ -122,8 +122,8 @@ namespace SoulRequiem.Gameplay
                 Done = true;
                 Ctx.Run(Solved());
             }
-            else if (st.toDst && st.toCut) Hints.Show("The Ether reaches the drain - but it still feeds the cistern. Cut the east line.", 3f);
-            else if (st.toDst && st.leaks > 0) Hints.Show("The Ether reaches the drain, but spills from an open joint. Seal every end.", 3f);
+            else if (st.toDst && st.toCut) Hints.Say("The Ether reaches the drain - but it still feeds the cistern. Cut the east line.", 3f);
+            else if (st.toDst && st.leaks > 0) Hints.Say("The Ether reaches the drain, but spills from an open joint. Seal every end.", 3f);
         }
 
         private void ResetGrid()

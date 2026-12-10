@@ -74,6 +74,23 @@ namespace SoulRequiem.Gameplay
             foreach (var c in cols) if (c != null) ignore.Add(c);
         }
 
+        // Depth sorting: props, characters and bosses share one sorting layer / order and sort by their pivot y (top-down 3/4 view).
+        // A bullet given a higher order is drawn over every prop, so one flying north past a pillar looked as if it went THROUGH the
+        // pillar's shaft even though it only collides with the pillar's footprint. SortWithWorldAfter hands the bullet back to that
+        // shared order once it has left its shooter (e.g. clear of the Plague Eye's pit), so it passes behind columns like Ren does.
+        private float sortSwitchDist = -1f;
+        private int sortSwitchOrder;
+        private Vector2 launchPos;
+
+        /// <summary>After travelling `distance` world units, draw at sorting order `order` sorted by pivot y (like props / characters).
+        /// Until then the bullet keeps the order it was given (e.g. above the shooter's body so it is seen leaving it).</summary>
+        public void SortWithWorldAfter(float distance, int order)
+        {
+            sortSwitchDist = Mathf.Max(0f, distance);
+            sortSwitchOrder = order;
+            launchPos = transform.position;
+        }
+
         private Vector2 dir = Vector2.right;
         private float born;
         private bool exploding;
@@ -124,6 +141,11 @@ namespace SoulRequiem.Gameplay
 
             if (!Reflected) TurnedBlade.Catch(this);                    // Turned Blade parry window
             transform.position += (Vector3)(dir * speed * Time.deltaTime);
+            if (sortSwitchDist >= 0f && ((Vector2)transform.position - launchPos).sqrMagnitude >= sortSwitchDist * sortSwitchDist)
+            {
+                if (sr != null) { sr.sortingOrder = sortSwitchOrder; sr.spriteSortPoint = SpriteSortPoint.Pivot; }
+                sortSwitchDist = -1f;
+            }
             if (Time.time - born > lifetime) { Explode(); return; }
 
             hits.Clear();

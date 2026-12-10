@@ -300,7 +300,7 @@ namespace SoulRequiem.Gameplay
             hp.DamageTakenMul = 1f;
             hp.SetCurrent(1f);
             ResumeChapter = 0;
-            Hints.Show("The ink has run dry. Strike him from his own book.", 6f);
+            Hints.Say("The ink has run dry. Strike him from his own book.", 6f);
             Say("...the ink... it was never... enough...", 3f);
             while (!Halt) yield return null;                         // no repeated nagging line (fewer speech bubbles)
             finished = true;

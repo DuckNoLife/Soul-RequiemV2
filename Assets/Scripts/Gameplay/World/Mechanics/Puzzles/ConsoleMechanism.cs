@@ -50,7 +50,7 @@ namespace SoulRequiem.Gameplay
             if (inside && !announced)
             {
                 announced = true;
-                Hints.Show(Ctx.Flags.HasAll(Str("requires", "")) ? $"The pump lever. Press {GameInput.Label(GameAction.Interact)} to take the controls."
+                Hints.Say(Ctx.Flags.HasAll(Str("requires", "")) ? $"The pump lever. Press {GameInput.Label(GameAction.Interact)} to take the controls."
                                                                  : LockedText(), 4f);
             }
             if (!inside) announced = false;
@@ -59,7 +59,7 @@ namespace SoulRequiem.Gameplay
         public override void Use()
         {
             if (Done) return;
-            if (!Ctx.Flags.HasAll(Str("requires", ""))) { Hints.Show(LockedText(), 4f); return; }
+            if (!Ctx.Flags.HasAll(Str("requires", ""))) { Hints.Say(LockedText(), 4f); return; }
             if (!Fitted)
             {
                 Ctx.Flags.Set(FitFlag);                                       // OnFlagsChanged shows the lever
@@ -87,7 +87,7 @@ namespace SoulRequiem.Gameplay
             float aspect = cam != null ? cam.aspect : 16f / 9f;
             float size = Mathf.Max(grid.Rect.height * 0.5f + 0.95f, grid.Rect.width * 0.5f / aspect + 0.5f);
             if (Ctx.Camera != null) Ctx.Camera.Focus(focus, size);
-            Hints.Show(Str("prompt", "Click a pipe to turn it. Esc to step back."), 9999f);
+            Hints.Say(Str("prompt", "Click a pipe to turn it. Esc to step back."), 6f);
         }
 
         /// <summary>Leave the console: return the camera and character control.</summary>

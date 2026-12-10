@@ -23,6 +23,7 @@ namespace SoulRequiem.UI
         // parts updated without a rebuild
         private readonly List<VisualElement> wheelGlyphs = new List<VisualElement>();
         private readonly List<VisualElement> paneQuads = new List<VisualElement>();
+        private readonly List<float> paneAngles = new List<float>();     // shown angle per pane, accumulated so a turn never spins the long way round
         private VisualElement truthImage;
         private RoseWindowPanel rose;
         private Texture2D upArrow, downArrow;
@@ -52,7 +53,7 @@ namespace SoulRequiem.UI
         {
             shownVersion = MechanismPanels.Version;
             layer.Clear();
-            wheelGlyphs.Clear(); paneQuads.Clear();
+            wheelGlyphs.Clear(); paneQuads.Clear(); paneAngles.Clear();
             truthImage = null; rose = null;
             var p = MechanismPanels.Current;
             layer.style.display = p != null ? DisplayStyle.Flex : DisplayStyle.None;
@@ -165,7 +166,7 @@ namespace SoulRequiem.UI
         {
             rose = w;
             var p = RequiemMenus.Panel(w.Title, w.Subtitle, 840);
-            const float img = 570f, half = img / 2f;
+            const float img = 570f;
             var area = new VisualElement();
             area.style.width = img; area.style.height = img;
             area.style.marginTop = 6;
@@ -176,25 +177,47 @@ namespace SoulRequiem.UI
             }
             else
             {
-                for (int i = 0; i < 4; i++)
+                int n = w.Grid;
+                float cell = img / n;
+                for (int i = 0; i < n * n; i++)
                 {
-                    int pane = i, cx = i % 2, cy = i / 2;                  // cy 0 = top row
+                    int pane = i, cx = i % n, cy = i / n;                  // cy 0 = top row
                     var quad = new VisualElement();
-                    RequiemUI.Abs(quad, cx * half, cy * half, half, half);
+                    RequiemUI.Abs(quad, cx * cell, cy * cell, cell, cell);
                     quad.style.overflow = Overflow.Hidden;
+                    // a turn eases in over 0.14 s (UI Toolkit transition on real time - the panel pauses the game)
+                    quad.style.transitionProperty = new List<StylePropertyName> { new StylePropertyName("rotate") };
+                    quad.style.transitionDuration = new List<TimeValue> { new TimeValue(0.14f, TimeUnit.Second) };
+                    quad.style.transitionTimingFunction = new List<EasingFunction> { new EasingFunction(EasingMode.EaseOut) };
                     var pic = SpriteBox(w.Picture, img, img, quad);
-                    RequiemUI.Abs(pic, -cx * half, -cy * half, img, img);
+                    RequiemUI.Abs(pic, -cx * cell, -cy * cell, img, img);
                     pic.pickingMode = PickingMode.Ignore;
                     quad.RegisterCallback<PointerDownEvent>(e =>
                     {
                         if (rose == null || rose.Solved) return;
-                        rose.Rotate(pane, e.button != 1);              // right click rotates backwards
+                        bool cw = e.button != 1;                        // right click rotates backwards
+                        rose.Rotate(pane, cw);
+                        if (pane < paneAngles.Count) paneAngles[pane] += cw ? 90f : -90f;
                         RefreshPanes();
                         e.StopPropagation();
                     });
                     area.Add(quad);
                     paneQuads.Add(quad);
+                    paneAngles.Add(w.Rotation(i) * 90f);
                 }
+                // lead lines between the panes (the window's own leading) - gone once solved, so the truth picture reads clean
+                if (!w.Solved)
+                    for (int k = 1; k < n; k++)
+                    {
+                        var v = new VisualElement { pickingMode = PickingMode.Ignore };
+                        RequiemUI.Abs(v, k * cell - 1f, 0, 2f, img);
+                        v.style.backgroundColor = new Color(0.05f, 0.03f, 0.07f, 0.85f);
+                        area.Add(v);
+                        var h = new VisualElement { pickingMode = PickingMode.Ignore };
+                        RequiemUI.Abs(h, 0, k * cell - 1f, img, 2f);
+                        h.style.backgroundColor = new Color(0.05f, 0.03f, 0.07f, 0.85f);
+                        area.Add(h);
+                    }
                 if (w.Truth != null && w.Solved)
                 {
                     truthImage = SpriteBox(w.Truth, img, img, area);
@@ -216,9 +239,9 @@ namespace SoulRequiem.UI
             for (int i = 0; i < paneQuads.Count; i++)
             {
                 var q = paneQuads[i];
-                q.style.rotate = new Rotate(rose.Rotation(i) * 90f);
-                // piece already oriented correctly (not yet solved): the lead outline glows a soft gold
-                bool right = !rose.Solved && rose.Rotation(i) == 0;
+                q.style.rotate = new Rotate(i < paneAngles.Count ? paneAngles[i] : rose.Rotation(i) * 90f);
+                // pane already in place glows a soft gold - only once the assist has unlocked (RoseWindowMechanism `assist_after`)
+                bool right = !rose.Solved && rose.Assist && rose.Rotation(i) == 0;
                 float bw = right ? 3f : 0f;
                 q.style.borderLeftWidth = q.style.borderRightWidth = q.style.borderTopWidth = q.style.borderBottomWidth = bw;
                 q.style.borderLeftColor = q.style.borderRightColor = q.style.borderTopColor = q.style.borderBottomColor = Gold;

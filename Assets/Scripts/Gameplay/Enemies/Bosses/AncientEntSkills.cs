@@ -187,7 +187,7 @@ namespace SoulRequiem.Gameplay
             h.SetCurrent(1f);
             ai.Desired = Vector2.zero;
             BossJuice.Cast(h, GrowName[to], Sap, 1.5f);
-            Hints.Show(GrowLine[to], 2.4f);
+            Hints.Say(GrowLine[to], 2.4f);
             // 1. root and drink sap: form 1 plays "Grow" (turns green), later forms hold Prepare; sap gathers + light grows, roots rise around the feet
             ai.PlayState(ai.HasAnimState("Grow") ? "Grow" : "Prepare");
             var fx = SpriteVfx.Spawn("abs_charge2", Pos + Vector2.up * 0.3f * FxK, 1.1f, Layer, Order + 2, false, 12f / 1.4f, false);
@@ -517,7 +517,7 @@ namespace SoulRequiem.Gameplay
             heals++;
             ai.Desired = Vector2.zero;
             ai.PlayState("Prepare");
-            Hints.Show("The Ancient Ent drinks from the graves. Tear it loose!", 2.5f);
+            Hints.Say("The Ancient Ent drinks from the graves. Tear it loose!", 2.5f);
             BossJuice.Cast(ai.Health, "Communion", Sap, healTime);
             var sapGlow = BossJuice.Light(Pos, Sap, 1.8f, 1.1f, 0f, transform);
             var pool = SpriteVfx.SpawnAttached("m3_sap_communion", transform, vfxScale, Layer, Order - 1, 12f, healTime);

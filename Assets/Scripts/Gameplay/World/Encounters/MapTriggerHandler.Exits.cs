@@ -72,6 +72,10 @@ namespace SoulRequiem.Gameplay
             const float gap = 0.12f;
             // push back to the remembered SAFE SIDE (using lastPos failed after rolling through: the next frame's lastPos was on the far side -> pushed to the far side)
             float side = t.safeSide != 0f ? t.safeSide : SideOf(r, lastPos);
+            // one-way strip (`only_from` = east / west / north / south): stops only a player coming from that side and lets him through from
+            // the other one - e.g. the Brookside bridge keeps Ren from leaving east before the campfire mantra, but never from walking back to the fire
+            string from = t.props.GetString("only_from", "").ToLowerInvariant();
+            if (from.Length > 0 && side != (from == "west" || from == "south" ? -1f : 1f)) return;
             if (r.width >= r.height) p.y = side < 0f ? r.yMin - gap : r.yMax + gap;
             else p.x = side < 0f ? r.xMin - gap : r.xMax + gap;
             var rb = pl.GetComponent<Rigidbody2D>();
@@ -94,7 +98,7 @@ namespace SoulRequiem.Gameplay
         {
             if (!director.Flags.HasAll(t.props.GetString(MapSchema.Prop.Requires, "")))
             {
-                Hints.Show(t.props.GetString(MapSchema.Prop.LockedText, "The way is blocked."), 2.5f);
+                Hints.Say(t.props.GetString(MapSchema.Prop.LockedText, "The way is blocked."), 2.5f);
                 return;
             }
             var to = t.props.GetString(MapSchema.Prop.Target, "").Split(',');
@@ -113,12 +117,12 @@ namespace SoulRequiem.Gameplay
             string target = t.props.GetString(MapSchema.Prop.Target, "");
             if (!ExitOpen(t))
             {
-                Hints.Show(t.props.GetString(MapSchema.Prop.LockedText, "The way is sealed. Defeat the guardian first."), 2.5f);
+                Hints.Say(t.props.GetString(MapSchema.Prop.LockedText, "The way is sealed. Defeat the guardian first."), 2.5f);
                 return;
             }
             if (!SceneTransition.CanGo(target))
             {
-                Hints.Show($"The road ahead is not built yet ({target}).", 3f);
+                Hints.Say($"The road ahead is not built yet ({target}).", 3f);
                 Debug.LogWarning($"[Map] Scene '{SceneTransition.SceneName(target)}' is not in Build Settings.");
                 return;
             }

@@ -67,18 +67,6 @@
    ]
   },
   {
-   "title": "Win back Hob's chest from the bear in the old copper mine",
-   "done": "z2b_flask_taken",
-   "targets": [
-    {
-     "label": "Hob's chest",
-     "x": 4.4,
-     "y": 50.4,
-     "done": ""
-    }
-   ]
-  },
-  {
    "title": "Break through Greystone Camp",
    "done": "z3_cleared",
    "targets": [
@@ -129,11 +117,19 @@
  ],
  "detours": [
   {
-   "label": "Brookside campfire",
+   "label": "Rest at the Brookside campfire",
    "x": 105.8,
    "y": 56.6,
    "when": "todd_greeted",
-   "done": "tut_shrine|z1_started"
+   "done": "learned_ground_slam"
+  },
+  {
+   "label": "Optional: Hob's chest (old mine)",
+   "x": 4.4,
+   "y": 50.4,
+   "when": "z2_started",
+   "done": "z2b_flask_taken|z3_started",
+   "optional": true
   }
  ]
 }

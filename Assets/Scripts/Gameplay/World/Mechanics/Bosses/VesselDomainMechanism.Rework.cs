@@ -352,7 +352,7 @@ namespace SoulRequiem.Gameplay
             if (r.sr != null) r.sr.color = Color.Lerp(Color.white, new Color(1.4f, 1.3f, 0.8f), c / 3f);
             for (int k = 0; k < 6 * n; k++) AddMote(RodTip(r), Random.insideUnitCircle * 2.5f, new Color(1f, 0.95f, 0.6f, 1f), 0.3f, 0.04f, true);
             DrillBoard.Say("ROD " + c + "/3", StormCol);
-            if (!rodChargeHinted) { rodChargeHinted = true; Hints.Show("Storm rods drink lightning. A full rod bursts into a fallen hand.", 3.5f); }
+            if (!rodChargeHinted) { rodChargeHinted = true; Hints.Say("Storm rods drink lightning. A full rod bursts into a fallen hand.", 3.5f); }
             if (c >= 3) StartR(RodOverload(r));
         }
 

@@ -178,7 +178,7 @@ namespace SoulRequiem.Gameplay
             if (blessAura.TryGetValue(hitOne, out var a) && a != null) a.Stop();
             blessAura.Remove(hitOne);
             Sfx.Play("ward_break", hitOne.transform.position, 0.9f);
-            SpriteVfx.Spawn("duo_ice_burst", (Vector2)hitOne.transform.position + Vector2.up * 0.3f, 0.6f, Layer, Order + 3, false, 16f, false);
+            SpriteVfx.Spawn("holy_crack", (Vector2)hitOne.transform.position + Vector2.up * 0.3f, 0.8f, Layer, Order + 3, false, 16f, false);   // golden ward breaks
             DrillBoard.Say("WARD BROKEN", Gold);
         }
 

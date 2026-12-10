@@ -29,14 +29,14 @@ namespace SoulRequiem.Gameplay
             if (st != null && st.FlaskTaken) { st.SayRestraint(st.FlaskText); return; }   // flasks confiscated (Map 4)
             if (owner.potions <= 0)
             {
-                Hints.Show("Out of potions!", 1.5f);
+                Hints.Say("Out of potions!", 1.5f);
                 SoulRequiem.Core.Sfx.Play("flask_empty", owner.transform.position); // sound
                 return;
             }
             if (health.Percent >= 0.999f) return;
             if (st != null && st.HealBlocked)
             {
-                Hints.Show("Hemorrhage: the potion will not take!", 1.4f);
+                Hints.Say("Hemorrhage: the potion will not take!", 1.4f);
                 return;
             }
             owner.potions--;

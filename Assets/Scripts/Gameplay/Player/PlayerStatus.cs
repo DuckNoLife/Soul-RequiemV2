@@ -41,7 +41,7 @@ namespace SoulRequiem.Gameplay
         {
             if (Time.time < nextRestraintHint || string.IsNullOrEmpty(text)) return;
             nextRestraintHint = Time.time + 1.5f;
-            Hints.Show(text, 1.6f);
+            Hints.Say(text, 1.6f);
         }
         public bool HealBlocked => Time.time < healBlockUntil;
         /// <summary>Standing on the ICE FLOOR (Phase 3 of The Crystal Vessel) — PlayerController adds inertia (slippery).</summary>
@@ -142,7 +142,7 @@ namespace SoulRequiem.Gameplay
         private static void Say(string hint)
         {
             if (string.IsNullOrEmpty(hint) || Time.time < nextHint) return;
-            Hints.Show(hint, 1.8f);
+            Hints.Say(hint, 1.8f);
             nextHint = Time.time + 4f;
         }
     }

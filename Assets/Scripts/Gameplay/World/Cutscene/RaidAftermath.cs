@@ -102,7 +102,7 @@ namespace SoulRequiem.Gameplay
             if (cam != null) { cam.Release(); cam.focusSharpness = 3f; }
             if (combat != null) combat.FacingOverride = Vector2.zero;
             dir.Flags.Set("todd_greeted");                              // HoldInput releases control
-            Hints.Show(props != null ? props.GetString("after_hint", "") : "", 4.5f);
+            Hints.Say(props != null ? props.GetString("after_hint", "") : "", 4.5f);
             yield return new WaitForSeconds(0.8f);
             if (cam != null) cam.focusSharpness = oldSharp;
             todd.WalkTo(home);

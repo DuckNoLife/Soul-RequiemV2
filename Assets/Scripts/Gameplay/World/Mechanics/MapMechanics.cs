@@ -211,7 +211,7 @@ namespace SoulRequiem.Gameplay
         {
             bool any = false;
             foreach (var m in mechs) if (m is ValveMechanism v && v.TryCrackRust(at, r)) any = true;
-            if (any) Hints.Show("The ram's charge cracks the rust off a valve!", 2.5f);
+            if (any) Hints.Say("The ram's charge cracks the rust off a valve!", 2.5f);
             return any;
         }
 

@@ -69,7 +69,7 @@ namespace SoulRequiem.Gameplay
             if (!Ctx.Flags.HasAll(Str("requires", "")))
             {
                 foreach (var p in pieces) if (p != null) Ctx.Run(Jiggle(p.transform, 0.1f, 0.015f));
-                Hints.Show(Str("locked_text", "It will not break. Not like this."), 2.2f);
+                Hints.Say(Str("locked_text", "It will not break. Not like this."), 2.2f);
                 return;
             }
             // `min_radius` > 0 = only heavy hits break it (Earthshatter ~1.1; a sword slash ~0.45). Light hits: small shake + `weak_hint`.
@@ -77,7 +77,7 @@ namespace SoulRequiem.Gameplay
             if (minR > 0f && MapMechanics.StrikeRadius < minR)
             {
                 foreach (var p in pieces) if (p != null) Ctx.Run(Jiggle(p.transform, 0.1f, 0.015f));
-                Hints.Show(Str("weak_hint", "Your blade only scratches it. It needs a heavier blow."), 2.2f);
+                Hints.Say(Str("weak_hint", "Your blade only scratches it. It needs a heavier blow."), 2.2f);
                 return;
             }
             hits--;

@@ -5876,7 +5876,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4452" name="Vampire" type="spawn" x="448" y="1632">
+  <object id="4452" name="Vampire" type="spawn" x="528" y="1712">
    <properties>
     <property name="enemy" value="Vampire"/>
     <property name="wave" type="int" value="1"/>
@@ -5884,7 +5884,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4453" name="Undead" type="spawn" x="256" y="1664">
+  <object id="4453" name="Undead" type="spawn" x="624" y="1712">
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
@@ -5892,7 +5892,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4454" name="Undead" type="spawn" x="832" y="1696">
+  <object id="4454" name="Undead" type="spawn" x="720" y="1712">
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
@@ -6008,7 +6008,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4473" name="Grave_Worm" type="spawn" x="3456" y="1856">
+  <object id="4473" name="Grave_Worm" type="spawn" x="3760" y="1872">
    <properties>
     <property name="enemy" value="Grave_Worm"/>
     <property name="wave" type="int" value="1"/>
@@ -6016,7 +6016,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4474" name="Grave_Worm" type="spawn" x="3776" y="1920">
+  <object id="4474" name="Grave_Worm" type="spawn" x="3920" y="2000">
    <properties>
     <property name="enemy" value="Grave_Worm"/>
     <property name="wave" type="int" value="1"/>
@@ -6024,7 +6024,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4475" name="Grave_Worm" type="spawn" x="3904" y="2368">
+  <object id="4475" name="Grave_Worm" type="spawn" x="3792" y="2160">
    <properties>
     <property name="enemy" value="Grave_Worm"/>
     <property name="wave" type="int" value="1"/>
@@ -6032,7 +6032,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4476" name="Undead" type="spawn" x="3488" y="2048">
+  <object id="4476" name="Undead" type="spawn" x="3824" y="1936">
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
@@ -6040,7 +6040,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4477" name="Undead" type="spawn" x="3616" y="2176">
+  <object id="4477" name="Undead" type="spawn" x="3856" y="2064">
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
@@ -6048,7 +6048,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4478" name="Undead" type="spawn" x="4032" y="2131.2">
+  <object id="4478" name="Undead" type="spawn" x="3952" y="2096">
    <properties>
     <property name="enemy" value="Undead"/>
     <property name="wave" type="int" value="1"/>
@@ -6056,7 +6056,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4479" name="Spider" type="spawn" x="3456" y="2496">
+  <object id="4479" name="Spider" type="spawn" x="3888" y="2032">
    <properties>
     <property name="enemy" value="Spider"/>
     <property name="wave" type="int" value="2"/>
@@ -6064,7 +6064,7 @@
    </properties>
    <point/>
   </object>
-  <object id="4480" name="Spider" type="spawn" x="4096" y="1728">
+  <object id="4480" name="Spider" type="spawn" x="3792" y="2128">
    <properties>
     <property name="enemy" value="Spider"/>
     <property name="wave" type="int" value="2"/>
@@ -6164,7 +6164,7 @@
    </properties>
    <point/>
   </object>
-  <object id="5435" name="Vampire" type="spawn" x="640" y="2000">
+  <object id="5435" name="Vampire" type="spawn" x="560" y="2096">
    <properties>
     <property name="enemy" value="Vampire"/>
     <property name="wave" type="int" value="1"/>
@@ -6180,7 +6180,7 @@
    </properties>
    <point/>
   </object>
-  <object id="5437" name="Vampire" type="spawn" x="192" y="2176">
+  <object id="5437" name="Vampire" type="spawn" x="304" y="2160">
    <properties>
     <property name="enemy" value="Vampire"/>
     <property name="provoke" type="bool" value="true"/>
@@ -6198,7 +6198,7 @@
    </properties>
    <point/>
   </object>
-  <object id="5439" name="Vampire_Archer" type="spawn" x="880" y="1968">
+  <object id="5439" name="Vampire_Archer" type="spawn" x="752" y="1936">
    <properties>
     <property name="enemy" value="Vampire_Archer"/>
     <property name="provoke" type="bool" value="true"/>
@@ -6207,7 +6207,7 @@
    </properties>
    <point/>
   </object>
-  <object id="5440" name="Vampire_Archer" type="spawn" x="576" y="2192">
+  <object id="5440" name="Vampire_Archer" type="spawn" x="752" y="2096">
    <properties>
     <property name="enemy" value="Vampire_Archer"/>
     <property name="provoke" type="bool" value="true"/>
@@ -6269,21 +6269,6 @@
     <property name="zone_id" value="v0"/>
    </properties>
   </object>
-  <object id="4494" name="wanted_poster" type="sign" x="2041.6" y="928" width="70.4" height="64">
-   <properties>
-    <property name="hint_text" value="WANTED: The Nameless - alive. By order of the Soul Requiem."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="v2"/>
-   <property name="prompt_at" value="65.00,28.52"/>
-   </properties>
-  </object>
-  <object id="4495" name="mirela_grave" type="sign" x="2464" y="1152" width="64" height="64">
-   <properties>
-    <property name="hint_text" value="Mirela, wife of Aldous. Named and wed in the same spring. The earth is torn open - from below."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="v3"/>
-   </properties>
-  </object>
   <object id="4496" name="rest_commons" type="checkpoint" x="2697.6" y="1219.2" width="96" height="57.6">
    <properties>
     <property name="stage" value="ossuary"/>
@@ -6301,13 +6286,6 @@
   </object>
   <object id="4499" name="rest_unnamed" type="checkpoint" x="1536" y="2252.8" width="96" height="57.6">
    <properties>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="x1"/>
-   </properties>
-  </object>
-  <object id="4500" name="x1_flask" type="pickup" x="1657.6" y="2041.6" width="38.4" height="38.4">
-   <properties>
-    <property name="item" value="potion"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="zone_id" value="x1"/>
    </properties>
@@ -6348,14 +6326,6 @@
     <property name="zone_id" value="v5"/>
    </properties>
   </object>
-  <object id="4508" name="mass_grave" type="sign" x="3468.8" y="1830.4" width="83.2" height="57.6">
-   <properties>
-    <property name="hint_text" value="A board hammered into the mud: &quot;Mass grave, the Drowning. 1,100 Named. No time for stones.&quot;"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="v8"/>
-   <property name="prompt_at" value="109.60,57.66"/>
-   </properties>
-  </object>
   <object id="4514" name="rest_bridge" type="checkpoint" x="2947.2" y="3116.8" width="96" height="57.6">
    <properties>
     <property name="stage" value="south"/>
@@ -6364,24 +6334,10 @@
     <property name="zone_id" value="v9"/>
    </properties>
   </object>
-  <object id="4516" name="naming_font" type="sign" x="1916.8" y="2438.4" width="57.6" height="51.2">
-   <properties>
-    <property name="hint_text" value="The Font of the Gift. Raw Ether wells up through it from the pipes below - and shrinks away from you."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="v10"/>
-   </properties>
-  </object>
   <object id="4517" name="rest_chapel" type="checkpoint" x="2320" y="2457.6" width="96" height="57.6">
    <properties>
     <property name="stage" value="requiem"/>
     <property name="stage_name" value="The Requiem"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="v10"/>
-   </properties>
-  </object>
-  <object id="4518" name="choir_flask" type="pickup" x="2556.8" y="2457.6" width="38.4" height="38.4">
-   <properties>
-    <property name="item" value="potion"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="zone_id" value="v10"/>
    </properties>
@@ -6540,7 +6496,6 @@
     <property name="target" value="map3b_kings_barrow"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="verb" value="Climb down"/>
-    <property name="zone_id" value="v8"/>
    </properties>
   </object>
   <object id="5481" name="barrow_stone" type="sign" x="3817.6" y="2364.8" width="41.6" height="35.2">
@@ -9872,15 +9827,6 @@
     <property name="when" value="never_set_flag"/>
    </properties>
   </object>
-  <object id="5194" name="sermon" type="note" x="3674" y="1306" width="77" height="58">
-   <properties>
-    <property name="mechanic" value="note"/>
-    <property name="text" value="The Eternal King gives, and his Gift answers.\n\nThe serf drank, and worked without rest. The soldier drank, and did not fall. The noble drank of the older water,\n\nand did not die.\n\nGive thanks for the Gift. Ask nothing more of it."/>
-    <property name="title" value="Sermon of the Gift"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-   <property name="prompt_at" value="116.00,40.82"/>
-   </properties>
-  </object>
   <object id="5195" name="lamp_32" type="light" x="3114" y="1152" width="32" height="32">
    <properties>
     <property name="anim" value="flicker"/>
@@ -10106,12 +10052,14 @@
   </object>
   <object id="5226" name="rose_window" type="rosewindow" x="1907" y="2342" width="122" height="45">
    <properties>
+    <property name="assist_after" type="int" value="40"/>
+    <property name="grid" type="int" value="4"/>
     <property name="hint" value="The Choir pulled the window down and left its panes before the door. Turn them until the lead lines meet."/>
     <property name="mechanic" value="rosewindow"/>
     <property name="picture" value="rose_night"/>
     <property name="sets" value="window_solved"/>
     <property name="solved_hint" value="Moonlight stains the floor red. Down the path, the ward on the mausoleum gate gutters out."/>
-    <property name="start" value="1,2,3,1"/>
+    <property name="start" value="1,3,2,1,2,0,3,1,3,1,0,2,2,3,1,3"/>
     <property name="text" value="Moonlight floods the glass, and the picture is not the one in the prayer books. No glory, no gold. A figure lies on its back above dark water, and many hands reach over it - each hand wearing the ring of a great House. White birds rise from the water. Close to the figure's chest, one hand wears no ring at all."/>
     <property name="title" value="The Rose Window"/>
     <property name="truth" value="rose_truth"/>
@@ -10156,17 +10104,6 @@
     <property name="light" value="torch"/>
     <property name="mechanic" value="light"/>
     <property name="radius" value="4.5"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-   </properties>
-  </object>
-  <object id="5231" name="choir_flask_light" type="light" x="2576" y="2429" width="32" height="32">
-   <properties>
-    <property name="anim" value="flicker"/>
-    <property name="anim_amount" value="0.15"/>
-    <property name="color" value="#ffb070"/>
-    <property name="light" value="torch"/>
-    <property name="mechanic" value="light"/>
-    <property name="radius" value="2.5"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
    </properties>
   </object>
@@ -10512,15 +10449,6 @@
     <property name="light" value="torch"/>
     <property name="mechanic" value="light"/>
     <property name="radius" value="4.5"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-   </properties>
-  </object>
-  <object id="5475" name="reliquary_eye_case" type="note" gid="4988" x="396.8" y="1809.6" width="24" height="20">
-   <properties>
-    <property name="mechanic" value="note"/>
-    <property name="range" type="float" value="1.2"/>
-    <property name="text" value="A small case of black lacquer left on the crypt step - new, its gold still bright, the King's seal on the lid. Inside, a single round hollow lined with fresh red velvet. It is about the size of an eye.\n\nA card is tucked into the lid:\n\nTo be filled in the Vale, and carried to the capital by a Vey hand. Not to be opened on the road.\n   - by order of the Crown"/>
-    <property name="title" value="A Case for the King"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
    </properties>
   </object>

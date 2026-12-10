@@ -45,7 +45,7 @@ namespace SoulRequiem.Gameplay
         public override void OnStruck()
         {
             if (!Ready) return;
-            Hints.Show("The fuse catches! Get clear!", 1.6f);
+            Hints.Say("The fuse catches! Get clear!", 1.6f);
             Ignite(1.1f);
         }
 

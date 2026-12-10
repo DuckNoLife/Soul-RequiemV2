@@ -418,7 +418,7 @@ namespace SoulRequiem.UI
                 hintRoot.style.opacity = Mathf.Clamp01((Hints.Until - Time.time) / 0.35f);
                 hintRoot.style.top = baseY - 48f;
             }
-            bool rest = dir != null && dir.AtCheckpoint && !dead && InteractionSystem.Focus == null;
+            bool rest = dir != null && dir.AtCheckpoint && !dir.InCombat && !dead && InteractionSystem.Focus == null;   // no resting with enemies close
             restPrompt.style.display = rest ? DisplayStyle.Flex : DisplayStyle.None;
             if (rest && restText.text != ShrineMarker.RestLabel) restText.text = ShrineMarker.RestLabel;
             bool note = rest && Time.time < ShrineMarker.NoticeUntil && !string.IsNullOrEmpty(ShrineMarker.Notice);

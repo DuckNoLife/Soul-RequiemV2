@@ -35,23 +35,23 @@ namespace SoulRequiem.Gameplay
                     foreach (var ai in Object.FindObjectsByType<EnemyAI>(FindObjectsSortMode.None))
                         if (ai != null && ai.Health != null && !ai.Health.IsDead && (ai.GetComponent<HollowChampionSkills>() != null || ai.GetComponent<BrazenReliquarySkills>() != null))
                             ai.Health.AddVulnerability(0.4f, 14f);
-                    Hints.Show(weapon == "crimson" ? "CRIMSON ATTUNEMENT - the Wardens take 40% more damage!" : "RELIC MIGHT - the Wardens take 40% more damage!", 3f);
+                    Hints.Say(weapon == "crimson" ? "CRIMSON ATTUNEMENT - the Wardens take 40% more damage!" : "RELIC MIGHT - the Wardens take 40% more damage!", 3f);
                     break;
                 case "hammer":
                 case "azure":
                     skinUntil = Time.time + 12f;
-                    Hints.Show(weapon == "azure" ? "AZURE ATTUNEMENT - frost armour: you take half damage!" : "BONE BULWARK - you take half damage!", 3f);
+                    Hints.Say(weapon == "azure" ? "AZURE ATTUNEMENT - frost armour: you take half damage!" : "BONE BULWARK - you take half damage!", 3f);
                     break;
                 case "flail":
                 case "verdant":
                     fleetUntil = Time.time + 14f;
-                    Hints.Show(weapon == "verdant" ? "VERDANT ATTUNEMENT - you move faster!" : "PENITENT HASTE - you move faster!", 3f);
+                    Hints.Say(weapon == "verdant" ? "VERDANT ATTUNEMENT - you move faster!" : "PENITENT HASTE - you move faster!", 3f);
                     break;
                 case "axes":
                 case "gilded":
                     var champ = Object.FindFirstObjectByType<HollowChampionSkills>();
                     if (champ != null && champ.Alive) champ.TakeHatchets(from, weapon == "gilded" ? "VFX/props/crystal_shard_gilded" : "VFX/props/relic_axe");
-                    Hints.Show(weapon == "gilded" ? "GILDED ATTUNEMENT - radiant shards strike the Champion!" : "HURLED HATCHETS - Ren throws the axes at the Champion!", 3f);
+                    Hints.Say(weapon == "gilded" ? "GILDED ATTUNEMENT - radiant shards strike the Champion!" : "HURLED HATCHETS - Ren throws the axes at the Champion!", 3f);
                     break;
             }
         }

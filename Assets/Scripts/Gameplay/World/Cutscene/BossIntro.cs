@@ -107,7 +107,7 @@ namespace SoulRequiem.Gameplay
                 foreach (var m in minions) StartCoroutine(Toss(boss, m, 0f));    // meeting again: minions already lying stunned
                 SetPortrait(boss, props);
                 ShowCard(name, sub, 2.2f);
-                if (!string.IsNullOrEmpty(zoneHint)) Hints.Show(zoneHint, 4f);
+                if (!string.IsNullOrEmpty(zoneHint)) Hints.Say(zoneHint, 4f);
                 boss.Held = false;
                 if (partner != null) partner.Held = false;
                 yield break;
@@ -193,7 +193,7 @@ namespace SoulRequiem.Gameplay
             if (pc != null) pc.StopLook();
             if (ph != null) ph.Invulnerable = false;
             if (boss != null && !boss.Health.IsDead) boss.PlayState("Idle");
-            if (!string.IsNullOrEmpty(zoneHint)) Hints.Show(zoneHint, 4.5f);
+            if (!string.IsNullOrEmpty(zoneHint)) Hints.Say(zoneHint, 4.5f);
             yield return new WaitForSeconds(0.4f);                  // one beat for the player to get ready before the boss charges
             if (boss != null) boss.Held = false;
             if (partner != null) partner.Held = false;

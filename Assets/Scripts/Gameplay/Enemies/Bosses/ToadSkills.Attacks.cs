@@ -228,14 +228,14 @@ namespace SoulRequiem.Gameplay
             var mm = MapMechanics.Instance;
             if (mm != null && mm.Shatter(target, shatterRadius))
             {
-                Hints.Show("The tank shatters - Gorgemaw is stunned!", 2.5f);
+                Hints.Say("The tank shatters - Gorgemaw is stunned!", 2.5f);
                 ai.PlayState("JumpRecover");
                 yield return ai.Flash(stunTime, new Color(1f, 1f, 0.55f));
             }
             else if (ai.InPhase2 && mm != null && mm.SpillPoints(target, sinkRadius).Count > 0)
             {
                 // phase 2 has no tanks left to break - landing in an Ichor pool makes it sink and get stuck for a while (hint only shown the first time)
-                if (!sinkHinted) { sinkHinted = true; Hints.Show("Gorgemaw sinks into the Ichor - strike now!", 2.5f); }
+                if (!sinkHinted) { sinkHinted = true; Hints.Say("Gorgemaw sinks into the Ichor - strike now!", 2.5f); }
                 Ripple(target, 1.8f);
                 ai.PlayState("JumpRecover");
                 yield return ai.Flash(sinkTime, new Color(0.7f, 1f, 0.5f));
@@ -244,7 +244,7 @@ namespace SoulRequiem.Gameplay
             {
                 // missed landing -> panting (clear counterattack window); recovers faster when enraged
                 if (!windedHinted && ai.Player != null && ((Vector2)ai.Player.position - (Vector2)target).magnitude > slamRadius)
-                { windedHinted = true; Hints.Show("Gorgemaw lands heavily - it's winded!", 2f); }
+                { windedHinted = true; Hints.Say("Gorgemaw lands heavily - it's winded!", 2f); }
                 ai.PlayState("JumpRecover");
                 yield return ai.Flash(enraged ? 0.8f : 1.2f, new Color(0.75f, 0.75f, 0.8f));
             }

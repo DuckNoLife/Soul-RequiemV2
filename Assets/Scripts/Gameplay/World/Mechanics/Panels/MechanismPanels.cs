@@ -94,6 +94,10 @@ namespace SoulRequiem.Gameplay
         public string Subtitle => Window.Subtitle;
         /// <summary>Angle of piece i, in clockwise 90° steps (0 = correct).</summary>
         public int Rotation(int i) => Window.Rotation(i);
+        /// <summary>Panes per side (the window is Grid x Grid panes, index = row * Grid + column).</summary>
+        public int Grid => Window.Grid;
+        /// <summary>In-place panes may glow (enough turns made - RoseWindowMechanism `assist_after`).</summary>
+        public bool Assist => Window.Assist;
         public void Rotate(int i, bool clockwise) => Window.Rotate(i, clockwise);
     }
 }

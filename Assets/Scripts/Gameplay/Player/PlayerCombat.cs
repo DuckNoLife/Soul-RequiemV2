@@ -115,9 +115,19 @@ namespace SoulRequiem.Gameplay
         private PlayerStatus status;
         private Vector2 facing = Vector2.down;
         private float attackQueuedUntil = -1f, rollQueuedUntil = -1f;   // input buffer: a press that cannot happen yet is remembered until this time
+        // INPUT GRACE: for InputGrace seconds after input was last seen blocked (dialogue / menu / cutscene / tutorial screen), after the map
+        // starts and after the game window gains focus, NEW presses are not read as actions. The click or key that closes a dialogue box is
+        // handled by DialogueRunner.Update, which can run BEFORE this Update in the same frame - Blocked is already false, so that same click
+        // used to swing the sword too; clicking the window / Game view to focus it did the same at the start. Queued actions (QueueAction from
+        // the tutorial screens) are not affected.
+        private const float InputGrace = 0.2f;
+        private float inputLockedAt;
+
+        private void OnApplicationFocus(bool focused) { if (focused) inputLockedAt = Time.unscaledTime; }   // the focusing click is not an attack
 
         private void Awake()
         {
+            inputLockedAt = Time.unscaledTime;                                 // map just started
             Health = GetComponent<Health>();
             Loadout = PlayerLoadout.Of(this);
             Sprite = GetComponentInChildren<SpriteRenderer>();
@@ -166,13 +176,13 @@ namespace SoulRequiem.Gameplay
             if (Health.IsDead) return;
             var move = GameInput.Move;
             if (move.sqrMagnitude > 0.01f) facing = move.normalized;
-            if (GameInput.Blocked) { attackQueuedUntil = rollQueuedUntil = -1f; return; }   // menu open: drop buffered presses
+            if (GameInput.Blocked) { attackQueuedUntil = rollQueuedUntil = -1f; inputLockedAt = Time.unscaledTime; return; }   // menu open: drop buffered presses
+            bool fresh = Time.unscaledTime - inputLockedAt >= InputGrace;   // INPUT GRACE (see field)
 
             reactions.UpdateStun();
             if (Health.IsStunned || MapMechanics.ConsoleActive) return;
 
-            ReadAttack();
-            ReadRoll();
+            if (fresh) { ReadAttack(); ReadRoll(); }
             // Roll has priority over Attack (rolling is for cancelling / dodging)
             if (Time.time <= rollQueuedUntil && dodge.Ready)
             {
@@ -185,6 +195,7 @@ namespace SoulRequiem.Gameplay
                 attackQueuedUntil = -1f;
                 StartCoroutine(melee.Slash(facing));
             }
+            if (!fresh) return;
             if (GameInput.Pressed(GameAction.Heal)) flask.Drink();
             for (int i = 0; i < PlayerLoadout.SlotCount; i++)
                 if (GameInput.Pressed(GameInput.SkillAction(i))) Loadout.TryCast(i);
@@ -233,6 +244,8 @@ namespace SoulRequiem.Gameplay
             else if (a == GameAction.Roll) rollQueuedUntil = Time.time + inputBuffer;
             else if (a == GameAction.Heal) flask.Drink();
             else if (a == GameAction.Skill1) Loadout.TryCast(0);
+            else if (a == GameAction.Skill2) Loadout.TryCast(1);
+            else if (a == GameAction.Skill3) Loadout.TryCast(2);
         }
 
         // ================================================================== Scene view

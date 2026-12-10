@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="114" height="148" tilewidth="32" tileheight="32" infinite="0" nextlayerid="101" nextobjectid="1483">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="114" height="148" tilewidth="32" tileheight="32" infinite="0" nextlayerid="101" nextobjectid="1485">
  <properties>
   <property name="disarm_text" value="Your blade is gone. The warders took it."/>
   <property name="disarm_until" value="m4_katana"/>
@@ -4648,6 +4648,7 @@
     <property name="depart_text" value="Beyond the last door, the stair runs down into the dark."/>
     <property name="interact" type="bool" value="true"/>
     <property name="locked_text" value="The door will not answer you yet."/>
+    <property name="planned" type="bool" value="true"/>
     <property name="range" type="float" value="0.9"/>
     <property name="requires" value="severing_done"/>
     <property name="target" value="map5"/>
@@ -4669,9 +4670,27 @@
     <property name="zone_id" value="c6"/>
    </properties>
   </object>
+  <object id="1483" name="pell_call" type="story" x="3184" y="4032" width="208" height="134.4">
+   <properties>
+    <property name="script" value="wait 0.2\nbubble pell: Swordsman! Over here - by the bars!\ncam 94,122.4 1.0\nwalk pell 94,121.5\nlook pell 102.5,128.5\nface 94,121.5\nsay Pell: It is you. The one who turned Malric's crank.|The Choir came down the pumps the night the water ran out. They took his specimen - and the old goblin who swept his floor.\nsay Ren: Pell. ...They took my blade as well. I woke in a cell with a binding on me.\nsay Pell: Then we are guests of the same house.|The winch beside my door lifts this gate. Turn it, and I will show you the way out of this place.\ncamren\nset pell_called"/>
+    <property name="trigger" value="enter"/>
+    <property name="unity:IsTrigger" type="bool" value="true"/>
+    <property name="unless" value="pell_called,m4_katana"/>
+    <property name="when" value="oub_unbarred"/>
+   </properties>
+  </object>
+  <object id="1484" name="pell_winch_look" type="story" x="3001.6" y="4006.4" width="115.2" height="96">
+   <properties>
+    <property name="script" value="wait 0.2\nface 95.5,126.4\nbubble ren: It won't move. There's a chain wound through the gear - padlocked to the floor ring.\nlook pell 95.5,126.4\nsay Pell: Iron. Your hands won't break it, and neither will mine.|It wants an edge. Yours, by preference.\nsay Pell: The warders threw a sword on their table like a prize. That will be yours.|Their room is locked, and every key down here only opens another door. Start with the question room - the west end of this row.\nsay Ren: Wait here.\nsay Pell: I have waited four hundred years. Do not make it five.\nset pell_asked"/>
+    <property name="trigger" value="enter"/>
+    <property name="unity:IsTrigger" type="bool" value="true"/>
+    <property name="unless" value="pell_asked,m4_katana"/>
+    <property name="when" value="pell_called"/>
+   </properties>
+  </object>
   <object id="967" name="m4_wake" type="story" x="3360" y="4256" width="192" height="128">
    <properties>
-    <property name="script" value="fade out 0.01\nwait 0.3\nren fall\nwait 0.5\nnarrate A hand on the back of your neck. A voice counting in a language with no vowels.|Then stone, and cold, and nothing.\nfade in 2.0\nwait 0.6\nren getup\nwait 1.4\nbubble ren: A cell. ...Someone was waiting behind me when Morrow fell.\nbubble ren: My blade is gone. They took my clothes, too - this is offering linen. The robe they put on the ones they give away.\nbubble ren: The Eye - I can still feel it, but something is pressing it down. A binding.\nwait 0.6\nshake 0.03 2.5\nnarrate Above the cell, many feet pass in step. Chains drag across stone. Something enormous is being carried.\nshake 0.07 1.0\nset m4_tremor\ncam 108,138.6\nwait 1.6\ncamren\nwait 0.4\nbubble ren: The gate jumped its rail. Whatever that was, it just opened my cell.\nhint Find your blade."/>
+    <property name="script" value="fade out 0.01\nwait 0.3\nren fall\nwait 0.5\nnarrate A hand on the back of your neck. A voice counting in a language with no vowels.|Then stone, and cold, and nothing.\nfade in 2.0\nwait 0.6\nren getup\nwait 1.4\nbubble ren: A cell. ...Someone was waiting behind me when Morrow fell.\nbubble ren: My blade is gone. They took my clothes, too - this is offering linen. The robe they put on the ones they give away.\nbubble ren: The Eye - I can still feel it, but something is pressing it down. A binding.\nwait 0.6\nshake 0.03 2.5\nnarrate Above the cell, many feet pass in step. Chains drag across stone. Something enormous is being carried.\nshake 0.07 1.0\nset m4_tremor\ncam 108,138.6\nwait 1.6\ncamren\nwait 0.4\nbubble ren: The gate jumped its rail. Whatever that was, it just opened my cell.\nbubble ren: First, my blade. Then a way out."/>
     <property name="trigger" value="start"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="unless" value="m4_tremor"/>
@@ -4852,7 +4871,7 @@
     <property name="face" value="S"/>
     <property name="hide_when" value="pell_left"/>
     <property name="kind" value="pell"/>
-    <property name="lines" value="Swordsman? Here - by the bars. They dragged you past me a day ago. | The winch outside my cell. It's chained through the gear and locked to the floor ring. | Bare hands won't do it. They threw a blade on the warders' table like a prize. Find it."/>
+    <property name="lines" value="The question room, swordsman - the west end of this row. Start there. | Every key down here opens another door. Follow them to the warders' table. | That chain will not care how hard you pull. Bring an edge."/>
     <property name="lines_1" value="You found it. Now the chain - cut it, then turn the gear."/>
     <property name="lines_1_when" value="m4_katana"/>
     <property name="scale" type="float" value="0.52"/>

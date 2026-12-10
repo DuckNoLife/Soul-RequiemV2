@@ -91,7 +91,7 @@ namespace SoulRequiem.Gameplay
         {
             if (announced || Vector2.Distance(playerPos, Rect.center) > 1.1f) return;
             announced = true;
-            Hints.Show(Str("hint", "A sluice valve. Strike it to flush the channel with cold water."), 3f);
+            Hints.Say(Str("hint", "A sluice valve. Strike it to flush the channel with cold water."), 3f);
         }
 
         public override void OnStruck() => Open();
@@ -101,7 +101,7 @@ namespace SoulRequiem.Gameplay
         {
             if (state != State.Ready)
             {
-                if (state == State.Refill) Hints.Show("The pipe gurgles - still refilling.", 1.5f);
+                if (state == State.Refill) Hints.Say("The pipe gurgles - still refilling.", 1.5f);
                 return;
             }
             state = State.Flowing;

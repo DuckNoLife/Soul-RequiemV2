@@ -43,7 +43,7 @@ namespace SoulRequiem.Gameplay
             busyAnim = true;
             ai.PlayState("Attack");
             Sfx.Play("cs_page", Pos, 0.8f);
-            if (!taughtFold) { taughtFold = true; Hints.Show("He is folding the page. Get off the darkening half!", 3f); }
+            if (!taughtFold) { taughtFold = true; Hints.Say("He is folding the page. Get off the darkening half!", 3f); }
             bool vertical = Random.value < 0.6f;
             yield return Fold(vertical, Warn(1.5f));
             if (part >= 2 && !Halt)

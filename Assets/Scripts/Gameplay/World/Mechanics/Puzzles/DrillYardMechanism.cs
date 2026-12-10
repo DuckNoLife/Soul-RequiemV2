@@ -484,7 +484,7 @@ namespace SoulRequiem.Gameplay
         /// <summary>How-to-play tip — each tip only the first time (not on replays).</summary>
         private void Tip(string text, float seconds)
         {
-            if (tipsSeen.Add(text)) Hints.Show(text, seconds);
+            if (tipsSeen.Add(text)) Hints.Say(text, seconds);
         }
 
         private void Bark(string text, float seconds, bool force)

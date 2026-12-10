@@ -60,8 +60,19 @@ namespace SoulRequiem.UI
             BuildDeath(ui.Fx);
         }
 
+        private float restDenyAt;                                    // throttles Ren's "not with enemies close" line at a campfire
+
+        private void OnEnable() { Onboarding.MantrasRequested -= OnMantrasRequested; Onboarding.MantrasRequested += OnMantrasRequested; }
+
+        /// <summary>OnboardingCoach's MANTRAS [L] screen was answered -> open the panel (it opens on the new mantra and teaches the drag).</summary>
+        private void OnMantrasRequested()
+        {
+            if (stack.Count == 0 && !GameInput.Blocked && CanOpenFromHud) OpenMantras();
+        }
+
         private void OnDestroy()
         {
+            Onboarding.MantrasRequested -= OnMantrasRequested;
             if (instance == this) instance = null;
             if (stack.Count > 0) { Time.timeScale = savedScale; GameInput.Blocked = false; }
             GameInput.MenuOpen = false;
@@ -102,16 +113,26 @@ namespace SoulRequiem.UI
                 if (stack.Count > 0) Pop();
                 else if (!dead && !MapMechanics.ConsoleActive && !MapMechanics.PanelOpen) Push(BuildPause());
             }
-            else if (stack.Count == 0 && !dead && dir != null && dir.AtCheckpoint && InteractionSystem.Focus == null && GameInput.Pressed(GameAction.Interact))
+            else if (stack.Count == 0 && !dead && !restGiftRunning && dir != null && dir.AtCheckpoint && InteractionSystem.Focus == null && GameInput.Pressed(GameAction.Interact))
             {
-                // resting at a campfire = full HP, poison cured, flasks refilled to max (Souls style: dying only costs the walk back, never resources)
-                if (hp != null) { hp.SetCurrent(hp.Max); hp.CurePoison(); }
-                var kit = hp != null ? hp.GetComponent<PlayerCombat>() : null;
-                if (kit != null) kit.RefillPotions();
-                dir.SaveProgress();                                   // resting = save the game
-                Hints.Show("You rest by the fire. Health and flasks restored - progress saved.", 3f);
-                pushSfx = "rest"; // sound — resting at a campfire / real candle
-                Push(BuildRest(true));
+                // [T] at a campfire only RESTS (mantras have their own key, L): full HP, poison cured, flasks refilled to max
+                // (Souls style: dying only costs the walk back, never resources) + save. Never with enemies close (InCombat).
+                if (dir.InCombat)
+                {
+                    if (Time.unscaledTime >= restDenyAt) { restDenyAt = Time.unscaledTime + 2.5f; Hints.Say("Not with them this close.", 2f); }
+                }
+                else
+                {
+                    if (hp != null) { hp.SetCurrent(hp.Max); hp.CurePoison(); }
+                    var kit = hp != null ? hp.GetComponent<PlayerCombat>() : null;
+                    if (kit != null) kit.RefillPotions();
+                    var gift = dir.TakeRestGift(out var giftAt, out var giftSay);   // first rest at a gift fire (Brookside): a mantra scroll
+                    dir.SaveProgress();                               // resting = save the game (after the gift, so the save keeps it)
+                    SoulRequiem.Core.Sfx.Play2D("rest");               // sound — resting at a campfire / real candle
+                    ShrineMarker.Notice = "Health and flasks restored - progress saved.";   // shown in the HUD's [T] Rest box
+                    ShrineMarker.NoticeUntil = Time.time + 3f;
+                    if (gift != null) StartCoroutine(RestGift(gift, giftAt, giftSay));
+                }
             }
             UpdateDeath(dead);
         }
@@ -148,6 +169,7 @@ namespace SoulRequiem.UI
             var top = stack[stack.Count - 1];
             stack.RemoveAt(stack.Count - 1);
             top.RemoveFromHierarchy();
+            if (top == restPanel && coachSkill != null) EndCoach();     // leaving a coached Mantra panel ends the drag lesson (Rest.cs)
             if (stack.Count > 0)
             {
                 var prev = stack[stack.Count - 1];
@@ -197,7 +219,7 @@ namespace SoulRequiem.UI
         private bool OpenMantras()
         {
             var st = hp != null ? PlayerStatus.Of(hp) : null;
-            if (st != null && st.MantrasBound) { Hints.Show(st.MantraSealText, 2.5f); return false; }
+            if (st != null && st.MantrasBound) { Hints.Say(st.MantraSealText, 2.5f); return false; }
             Push(BuildRest(false));
             return true;
         }

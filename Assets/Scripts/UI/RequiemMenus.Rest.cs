@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -26,6 +27,82 @@ namespace SoulRequiem.UI
         private static string RestTabLabel(string t) => t == "Set" ? "Mantra Sets" : t == "Passive" ? "Passives" : "Mantras";
         private static string RestTabIcon(string t) => "inv/cat_" + (t == "Set" ? "set" : t == "Passive" ? "passive" : "mantra");
         private static string SlotKey(int i) => GameInput.KeyLabel(GameInput.SkillKey(i));
+
+        // ---- MANTRA COACHING: drag to a socket
+        // One lesson, drawn like the field tutorial screens (ATTACK / DODGE in RequiemHUD.BuildTutorialPrompt): gold title, blinking key cap,
+        // one line. It runs inside the Mantra panel for a mantra / set the player owns but has not attuned:
+        //   * any NEW mantra / set (Onboarding "seen_"): the panel opens on it. A new mantra that is not attuned gets the blocking MANTRAS [L]
+        //     screen first (OnboardingCoach), which leads here - also the Brookside rest gift: [T] Rest -> RestGift (the scroll rises from the
+        //     flame into Ren, his line plays out) -> MANTRAS [L] -> this lesson.
+        //   * leaving the panel with a coached single mantra still loose attunes it to the first free socket (EndCoach).
+        // While coaching: the detail card becomes the ATTUNE card, free sockets glow, other rows and filled sockets dim, and a ghost of the icon
+        // glides from the row to the target socket on a loop. Attuning it (drag, or Enter) ends the lesson. NEW chips / tab dots mark unseen entries.
+        private bool restGiftRunning;
+        private SkillDefinition coachSkill;            // mantra (or set leader) being taught in the open panel; null = none
+
+        private bool Coaching => coachSkill != null && loadout != null && Array.IndexOf(loadout.slots, coachSkill) < 0;
+        private bool IsCoachEntry(RestEntry e) => coachSkill != null && e != null && !e.isPassive && (e.skill == coachSkill || (e.set != null && e.set.Contains(coachSkill)));
+
+        private IEnumerator RestGift(SkillDefinition gift, Vector2 at, string say)
+        {
+            restGiftRunning = true;
+            var player = hp != null ? hp.transform : null;
+            var body = player != null ? player.GetComponentInChildren<SpriteRenderer>() : null;
+            if (player != null) PickupPop.Launch(at, player, "skill_scroll", body != null ? body.sortingLayerID : 0, (body != null ? body.sortingOrder : 2) + 6);
+            if (player != null && !string.IsNullOrEmpty(say)) KeyRing.Say(player, say, 3.4f);
+            // Ren stays put while the scroll flies in; the MANTRAS [L] screen (OnboardingCoach) waits until his line is over
+            float end = Time.time + PickupPop.Duration + 0.2f;
+            while (Time.time < end && !(hp != null && hp.IsDead)) { GameInput.Blocked = true; yield return null; }
+            GameInput.Blocked = false;
+            restGiftRunning = false;
+        }
+
+        /// <summary>Mantra panel closed (RequiemMenus.Pop): the lesson ends; a coached single mantra still loose goes to the first free socket,
+        /// so a new mantra is always usable right after the lesson (sets would take every socket - left to the player).</summary>
+        private void EndCoach()
+        {
+            var s = coachSkill;
+            coachSkill = null;
+            if (loadout == null || s == null || PlayerLoadout.InSet(s) || (hp != null && hp.IsDead) || Array.IndexOf(loadout.slots, s) >= 0) return;
+            for (int i = 0; i < PlayerLoadout.SlotCount; i++)
+                if (loadout.SkillAt(i) == null) { loadout.Equip(i, s); return; }
+        }
+
+        /// <summary>The ATTUNE card, shown in place of the detail card while coaching - same sizes / colours / blink as the field tutorial screen.
+        /// Its big icon is the drag handle the lesson points at (players grab what the card shows, not the small row in the list):
+        /// drag it onto a socket (`drop`), or click it to attune it to the selected free socket (`click`). Returns the icon (ghost start).</summary>
+        private VisualElement CoachCard(VisualElement card, RestEntry e, Func<IList<VisualElement>> sockets, Action<VisualElement> drop, Action click,
+                                        VisualElement overlay, Action<VisualElement, int> mark)
+        {
+            card.style.alignItems = Align.Center; card.style.justifyContent = Justify.Center;
+            Pad(card, 36, 28);
+            var handle = SlotBox(e.Icon, 128, 96);
+            handle.pickingMode = PickingMode.Position;
+            handle.AddManipulator(new DragToSlot(() => e.Icon, click, drop, sockets, () => overlay, mark));
+            card.Add(handle);
+            var title = Txt("ATTUNE", "sr-title", card, RequiemUI.Gold, 64);
+            title.style.letterSpacing = 10; title.style.marginTop = 18; title.style.unityTextAlign = TextAnchor.MiddleCenter;
+            var key = new VisualElement { pickingMode = PickingMode.Ignore };
+            key.style.marginTop = 14; key.style.marginBottom = 14;
+            key.style.paddingLeft = key.style.paddingRight = 34; key.style.paddingTop = 8; key.style.paddingBottom = 10;
+            key.style.backgroundColor = new Color(0.1f, 0.06f, 0.1f, 0.92f);
+            Border(key, 4, RequiemUI.Gold);
+            card.Add(key);
+            var keyText = Txt("DRAG", "sr-title", key, Color.white, 54); keyText.style.unityTextAlign = TextAnchor.MiddleCenter;
+            var sub = Txt($"Drag {(e.set != null ? "the " + e.Name + " set" : e.Name)} onto a glowing socket.", "", card, RequiemUI.Bone, 28);
+            sub.style.unityTextAlign = TextAnchor.MiddleCenter; sub.style.whiteSpace = WhiteSpace.Normal;
+            var alt = Txt("Or click it - or press Enter - to attune it to the first free socket.", "sr-tiny", card, InvMuted, 17);
+            alt.style.marginTop = 12; alt.style.unityTextAlign = TextAnchor.MiddleCenter;
+            key.schedule.Execute(() =>                                   // blink on real time (the game is paused), like the field key cap
+            {
+                float u = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 7f);
+                Border(key, 4, Color.Lerp(RequiemUI.Gold, Color.white, u));
+                float sc = 1f + 0.08f * u;
+                key.style.scale = new Scale(new Vector3(sc, sc, 1f));
+                keyText.style.color = Color.Lerp(Color.white, RequiemUI.Gold, u);
+            }).Every(33);
+            return handle;
+        }
 
         private sealed class RestEntry
         {
@@ -67,6 +144,11 @@ namespace SoulRequiem.UI
             var foot = Row(p); foot.style.flexShrink = 0; foot.style.marginTop = 18;
             foot.style.justifyContent = Justify.FlexEnd; foot.style.alignItems = Align.Center; foot.style.height = 40;
 
+            bool opening = true;                                         // first fill of this panel: open on the first NEW entry
+            // ghost of the coached icon gliding from its row to the target socket (drag demonstration); positions read from layout every tick
+            var ghost = new VisualElement { pickingMode = PickingMode.Ignore };
+            ghost.style.position = Position.Absolute; ghost.style.width = 64; ghost.style.height = 64; ghost.style.display = DisplayStyle.None;
+            VisualElement ghostFrom = null, ghostTo = null, coachRow = null;
             Action rebuild = null;
             Action<RestEntry> attune = e =>
             {
@@ -124,12 +206,38 @@ namespace SoulRequiem.UI
                     }
                 foreach (var pe in PassiveCatalog.Learned(flags)) all.Add(new RestEntry { passive = pe, isPassive = true });
                 Func<RestEntry, string> kindOf = e => e.isPassive ? "Passive" : e.set != null ? "Set" : "Mantra";
+                Func<RestEntry, bool> unseen = e => !Onboarding.Seen("seen_" + e.Id);
+                if (opening)
+                {
+                    var fresh = all.FirstOrDefault(unseen);
+                    if (coachSkill == null && fresh != null && !fresh.isPassive && loadout != null)   // owned but loose -> teach the drag
+                    {
+                        var lead = fresh.set != null ? (PlayerLoadout.SetLeader(fresh.set[0]) ?? fresh.set[0]) : fresh.skill;
+                        if (Array.IndexOf(loadout.slots, lead) < 0) coachSkill = lead;
+                    }
+                    // open on the new entry's tab with it selected - ALWAYS (also when it is coached): the panel remembers the last tab, and a
+                    // new mantra opened on e.g. the Passives tab was simply not in the list (and the ATTUNE card only shows for the selected entry)
+                    if (fresh != null) { restTab = kindOf(fresh); restSel = fresh.Id; }
+                    if (Coaching)
+                        for (int i = 0; i < PlayerLoadout.SlotCount; i++) if (loadout.SkillAt(i) == null) { selSlot = i; break; }   // Enter attunes to a free socket
+                }
+                ghostFrom = ghostTo = coachRow = null;
+                if (coachSkill != null && coachSkill.Icon != null) ghost.style.backgroundImage = new StyleBackground(coachSkill.Icon);
 
                 tabs.Clear();
                 foreach (var t in RestTabs)
                 {
                     string tab = t;
-                    tabs.Add(Tab(RestTabLabel(tab), RestTabIcon(tab), all.Count(x => kindOf(x) == tab), restTab == tab, () => { restTab = tab; rebuild(); }));
+                    var tv = Tab(RestTabLabel(tab), RestTabIcon(tab), all.Count(x => kindOf(x) == tab), restTab == tab, () => { restTab = tab; rebuild(); });
+                    if (all.Any(x => kindOf(x) == tab && unseen(x)))           // gold dot: something new under this tab
+                    {
+                        var dot = new VisualElement { pickingMode = PickingMode.Ignore };
+                        dot.style.width = 10; dot.style.height = 10; dot.style.marginLeft = 8;
+                        dot.style.borderTopLeftRadius = dot.style.borderTopRightRadius = dot.style.borderBottomLeftRadius = dot.style.borderBottomRightRadius = 5;
+                        dot.style.backgroundColor = RequiemUI.Gold;
+                        tv.Add(dot);
+                    }
+                    tabs.Add(tv);
                 }
                 var shown = all.Where(x => kindOf(x) == restTab).ToList();
                 if (shown.Count > 0 && shown.All(x => x.Id != restSel)) restSel = shown[0].Id;
@@ -160,6 +268,7 @@ namespace SoulRequiem.UI
                     var sub = Txt(sk != null ? $"{sk.Kind}  -  {sk.cooldown:0.#}s" : "No mantra attuned", "sr-tiny", c, InvMuted, 16); NoWrap(sub); sub.style.marginTop = 2;
                     glowOf(r);
                     sockEls.Add(r);
+                    if (Coaching && sk != null) r.style.opacity = 0.4f;              // lesson: only the free sockets stay lit
                     if (sk != null && loadout != null)
                     {
                         // drag a slot onto another = swap; drag back to the list = unequip
@@ -181,6 +290,9 @@ namespace SoulRequiem.UI
                     sockCol.Add(r);
                     if (i == selSlot) focusSock = r;
                 }
+                if (Coaching)
+                    for (int i = 0; i < sockEls.Count; i++)
+                        if (loadout.SkillAt(i) == null) { mark(sockEls[i], 1); if (ghostTo == null) ghostTo = sockEls[i]; }
                 SkillDefinition s0 = loadout != null ? loadout.SkillAt(0) : null;
                 if (s0 != null && PlayerLoadout.InSet(s0))
                 {
@@ -206,11 +318,19 @@ namespace SoulRequiem.UI
                     restSel = id;
                     foreach (var kv in rows) StyleRow(kv.Value, kv.Key.Id == id);
                     var cur = shown.FirstOrDefault(x => x.Id == id);
+                    ghostFrom = coachRow;                                    // the ATTUNE card (below) moves the ghost start onto its big icon
+                    if (cur != null) Onboarding.Mark("seen_" + cur.Id);       // viewed: no NEW chip / tab dot next time
                     card.Clear(); invReader = null; foot.Clear();
+                    card.style.alignItems = Align.Stretch; card.style.justifyContent = Justify.FlexStart; Pad(card, 0, 0);
                     if (cur == null)
                     {
                         var em = Txt(restTab == "Passive" ? "No passive gifts learned yet." : restTab == "Set" ? "No mantra sets yet." : "You know no single mantras yet.", "sr-small", card, InvFaint);
                         em.style.alignSelf = Align.Center; em.style.marginTop = 160;
+                    }
+                    else if (Coaching && IsCoachEntry(cur))
+                    {
+                        var ce = cur;
+                        ghostFrom = CoachCard(card, ce, () => sockEls, to => { int j = sockEls.IndexOf(to); if (j >= 0) attuneAt(ce, j); }, () => attune(ce), p, mark);
                     }
                     else RestDetail(card, cur, attune, attuneAt);
                     if (cur != null && !cur.isPassive) Prompt("Enter", cur.set != null ? "Attune set" : $"Attune to {SlotKey(selSlot)}", foot, () => attune(cur));
@@ -253,6 +373,9 @@ namespace SoulRequiem.UI
                         else { int at = Array.IndexOf(loadout.slots, en.skill); if (at >= 0) badge = SlotKey(at); }
                     }
                     if (badge != null) { var kb = KeyCap(badge, r); kb.style.marginLeft = 10; kb.style.borderLeftColor = kb.style.borderRightColor = kb.style.borderTopColor = kb.style.borderBottomColor = RequiemUI.Gold; }
+                    if (unseen(en)) Chip("NEW", RequiemUI.Gold, r).style.marginLeft = 10;
+                    if (IsCoachEntry(en)) coachRow = ghostFrom = r;
+                    else if (Coaching) r.style.opacity = 0.4f;                      // lesson: the mantra to place stays lit
                     list.Add(r);
                     rows.Add(new KeyValuePair<RestEntry, VisualElement>(en, r));
                     string id = en.Id; var rv = r;
@@ -267,6 +390,7 @@ namespace SoulRequiem.UI
                     r.RegisterCallback<NavigationSubmitEvent>(_ => attune(en));
                 }
                 select(shown.Count > 0 ? restSel : "");
+                opening = false;
                 var f = focusRow ?? focusSock;
                 if (f != null) f.schedule.Execute(() => f.Focus());
             };
@@ -277,6 +401,21 @@ namespace SoulRequiem.UI
                 rebuild();
             };
             rebuild();
+            p.Add(ghost);                                                // last child: drawn over the columns
+            p.schedule.Execute(() =>
+            {
+                bool on = Coaching && ghostFrom != null && ghostTo != null && ghostFrom.panel != null && ghostTo.panel != null;
+                ghost.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+                if (!on) return;
+                float u = (Time.unscaledTime % 1.8f) / 1.8f;             // 1.8 s loop: appear on the row, glide, settle into the socket, fade
+                Vector2 a = p.WorldToLocal(ghostFrom.worldBound.center), b = p.WorldToLocal(ghostTo.worldBound.center);
+                float m = Mathf.Clamp01((u - 0.15f) / 0.55f); m = m * m * (3f - 2f * m);
+                Vector2 at = Vector2.Lerp(a, b, m);
+                ghost.style.left = at.x - 32; ghost.style.top = at.y - 32;
+                ghost.style.opacity = u < 0.15f ? u / 0.15f * 0.85f : u < 0.75f ? 0.85f : Mathf.Max(0f, 0.85f * (1f - (u - 0.75f) / 0.2f));
+                float sc = u < 0.7f ? 1f : 1f - 0.25f * Mathf.Clamp01((u - 0.7f) / 0.3f);
+                ghost.style.scale = new Scale(new Vector3(sc, sc, 1f));
+            }).Every(16);
             restPanel = Center(p);
             return restPanel;
         }

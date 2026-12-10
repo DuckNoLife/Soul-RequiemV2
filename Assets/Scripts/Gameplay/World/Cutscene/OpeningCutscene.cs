@@ -109,8 +109,9 @@ namespace SoulRequiem.Gameplay
         /// [J / left mouse] ATTACK -> the first time it winds up an attack: FREEZE, blink [Q] DODGE -> the second raider (waiting from the start, same wave) shouts and charges.</summary>
         private IEnumerator Tutorial(MapEncounterDirector dir)
         {
-            Hints.Show("Drive the raiders out! Follow the marker west to the burning farm.", 5f);
             var player = dir.Player;
+            // Ren reacts in his own words; the quest marker shows the way
+            Hints.Say("Smoke over the west farm... raiders. I have to get there.", 4f);
             var combat = player.GetComponent<PlayerCombat>();
             var farm = Find("intro_cam_1");
             Vector2 farmPos = farm != null ? (Vector2)farm.position : (Vector2)player.position;
@@ -193,9 +194,10 @@ namespace SoulRequiem.Gameplay
 
             // 4) the DODGE [Q] screen moved to the lizard area (TutorialDirector)
 
-            // 5) second raider: wait for the first to fall (or a while), shout, then charge
+            // 5) second raider: charges as soon as the first one is BEATEN. A beaten raider stays alive (Health.Floor) while it flees to the
+            //    bridge and only vanishes ~4 s later (Flee), so waiting for it to disappear left the second raider idle. Safety cap 8 s.
             float next = Time.time + 8f;
-            while (Alive(first) && Time.time < next) yield return null;
+            while (Alive(first) && !Beaten(first) && Time.time < next) yield return null;
             yield return new WaitForSeconds(0.6f);
             foreach (var e in raiders)
             {
@@ -226,6 +228,9 @@ namespace SoulRequiem.Gameplay
         }
 
         private static bool Alive(EnemyAI e) => e != null && e.Health != null && !e.Health.IsDead;
+
+        /// <summary>Knocked down to its Health.Floor (1 HP) = beaten: WatchFlee makes it run off.</summary>
+        private static bool Beaten(EnemyAI e) => e.Health.Current <= e.Health.Floor + 0.01f;
 
         private IEnumerator WatchFlee(List<EnemyAI> raiders, Transform player, PlayerCombat combat)
         {

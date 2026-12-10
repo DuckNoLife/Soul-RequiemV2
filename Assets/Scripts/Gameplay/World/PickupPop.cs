@@ -36,7 +36,7 @@ namespace SoulRequiem.Gameplay
             p.from = from; p.target = target;
             p.layerId = sortingLayerId; p.order = sortingOrder;
             Sfx.Play(item == "skill_scroll" ? "cs_page" : "pickup_item", from, 0.7f);
-            SpriteVfx.Spawn("duo_ice_burst", from + Vector2.up * 0.2f, 0.35f, sortingLayerId, sortingOrder - 1, false, 16f, false);
+            SpriteVfx.Spawn("pickup_glint", from + Vector2.up * 0.2f, 0.8f, sortingLayerId, sortingOrder - 1, false, 15f, false);   // gold glint (PixelLab), not the boss ice burst
             return p;
         }
 
@@ -67,7 +67,7 @@ namespace SoulRequiem.Gameplay
                 if (u >= 1f)
                 {
                     Sfx.Play2D("pickup_item");
-                    SpriteVfx.Spawn("duo_ice_burst", dst, 0.4f, layerId, order, false, 16f, false);
+                    SpriteVfx.Spawn("pickup_glint", dst, 1f, layerId, order, false, 15f, false);
                     Destroy(gameObject);
                     return;
                 }

@@ -20,7 +20,7 @@ namespace SoulRequiem.Gameplay
                 dir.Flags.Set(key);
             }
             else if (!shownThisSession.Add(key)) return;
-            Hints.Show(text, seconds);
+            Hints.Say(text, seconds);
         }
     }
 }

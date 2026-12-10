@@ -21,7 +21,7 @@ namespace SoulRequiem.Gameplay
             if (near && !announced)
             {
                 announced = true;
-                Hints.Show(rusted ? "The valve is rusted solid. A blow far heavier than yours might crack it loose."
+                Hints.Say(rusted ? "The valve is rusted solid. A blow far heavier than yours might crack it loose."
                                   : "The rust is cracked. The valve will turn now.", 3f);
             }
             if (!near) announced = false;
@@ -33,7 +33,7 @@ namespace SoulRequiem.Gameplay
         private void Turn()
         {
             if (Done) return;
-            if (rusted) { Hints.Show("Rusted solid. Your blade only rings off it.", 2f); Ctx.Run(Ctx.ShakeGate(Name)); return; }
+            if (rusted) { Hints.Say("Rusted solid. Your blade only rings off it.", 2f); Ctx.Run(Ctx.ShakeGate(Name)); return; }
             Done = true;
             Hints.Show(Str("text", "The valve turns."), 3f);
             Ctx.Flags.Set(Str("sets", Name));

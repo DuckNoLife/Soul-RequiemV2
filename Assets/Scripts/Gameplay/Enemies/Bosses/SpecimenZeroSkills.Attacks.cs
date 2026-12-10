@@ -194,7 +194,7 @@ namespace SoulRequiem.Gameplay
                 Vector2 c = Base + Vector2.up * 0.1f;
                 float cover = CoverRadius(c), speed = 3.4f;
                 float warn = P2 ? 2.2f : 2.6f;
-                Hints.Show("Specimen Zero draws a rattling breath - its rune flares on a ward-stone. Get inside that ward's circle!", warn + 0.8f);
+                Hints.Say("Specimen Zero draws a rattling breath - its rune flares on a ward-stone. Get inside that ward's circle!", warn + 0.8f);
                 for (float t = 0f; t < warn && !ai.Health.IsDead; t += Time.deltaTime)
                 {
                     float k = t / warn;
@@ -216,7 +216,7 @@ namespace SoulRequiem.Gameplay
                         var next = PickWard(wards, ward);
                         if (next != null)
                         {
-                            Hints.Show("Another ward wakes - move!", 1.6f);
+                            Hints.Say("Another ward wakes - move!", 1.6f);
                             StartCoroutine(DimWard(ward, 0.9f));
                             ward = next;
                             for (float t = 0f; t < 1.4f && !ai.Health.IsDead; t += Time.deltaTime)
@@ -275,7 +275,7 @@ namespace SoulRequiem.Gameplay
         private IEnumerator Sheltered(SpritePropMechanism ward)
         {
             if (ward == null || ward.Body == null) yield break;
-            if (!shelterTold) { shelterTold = true; Hints.Show("The ward holds - the wail breaks around the stone.", 2.2f); }
+            if (!shelterTold) { shelterTold = true; Hints.Say("The ward holds - the wail breaks around the stone.", 2.2f); }
             CameraFollow.KickMain(Vector2.up, 0.015f, 0.08f);
             Vector3 s0 = ward.Decal != null ? ward.Decal.transform.localScale : Vector3.one;
             for (float t = 0f; t < 0.3f && ward.Body != null; t += Time.deltaTime)
@@ -297,7 +297,7 @@ namespace SoulRequiem.Gameplay
             nextHand = Time.time + 8f * Pace;
             if (handFrames == null || handFrames.Length == 0) yield break;
             int n = P2 ? 3 : 1;
-            Hints.Show("The floor beneath you darkens - something reaches up!", 1.8f);
+            Hints.Say("The floor beneath you darkens - something reaches up!", 1.8f);
             ai.PlayState("Awake");
             for (int k = 0; k < n && !ai.Health.IsDead && ai.Player != null; k++)
             {
@@ -329,7 +329,7 @@ namespace SoulRequiem.Gameplay
         private IEnumerator Spent()
         {
             if (ai.Health.IsDead) yield break;
-            Hints.Show("The wail leaves it spent - Specimen Zero slumps. Strike now!", 2.4f);
+            Hints.Say("The wail leaves it spent - Specimen Zero slumps. Strike now!", 2.4f);
             CameraFollow.KickMain(Vector2.down, 0.05f, 0.25f);
             ai.PlayState("Idle");
             ai.Health.DamageTakenMul = spentDamageMul;
@@ -349,7 +349,7 @@ namespace SoulRequiem.Gameplay
             Vector2 c = Base + Vector2.up * 0.1f;
             float r = bedRadius + 0.15f;
             int layer = ai.Body != null ? ai.Body.sortingLayerID : 0;
-            Hints.Show("The roots around its base writhe - back away!", 1.6f);
+            Hints.Say("The roots around its base writhe - back away!", 1.6f);
             ai.PlayState("Awake");
             var disk = EtherVfx.Spawn("SZ Bed Warn", Blob, c, new Color(0.45f, 0.15f, 0.6f, 0f), layer, Order - 4);
             fx.Add(disk.gameObject);
@@ -460,7 +460,7 @@ namespace SoulRequiem.Gameplay
             var order = new List<WatchEye>(watchEyes);
             Vector2 p = ai.Player.position;
             order.Sort((x, y) => Mathf.Abs(y.at.x - p.x).CompareTo(Mathf.Abs(x.at.x - p.x)));
-            Hints.Show("The wall-eyes fix on you, one after another - keep moving!", 2.2f);
+            Hints.Say("The wall-eyes fix on you, one after another - keep moving!", 2.2f);
             int running = 0;
             for (int i = 0; i < order.Count && !ai.Health.IsDead; i++)
             {

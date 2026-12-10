@@ -3,6 +3,8 @@
  <properties>
   <property name="camera_clamp" value="none"/>
   <property name="flag_group" value="Map4_CatacombsOfNaming"/>
+  <property name="no_minimap" type="bool" value="true"/>
+  <property name="no_quest" type="bool" value="true"/>
  </properties>
  <tileset firstgid="1" source="../Tilesets/SR-margin.tsx"/>
  <tileset firstgid="17" source="../Tilesets/SR-margin-art.tsx"/>

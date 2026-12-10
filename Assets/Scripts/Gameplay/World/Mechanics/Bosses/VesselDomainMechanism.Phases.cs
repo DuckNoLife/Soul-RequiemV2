@@ -321,7 +321,7 @@ namespace SoulRequiem.Gameplay
             var combat = Ctx.Player != null ? Ctx.Player.GetComponent<PlayerCombat>() : null;
             if (combat == null) return;
             combat.RefillPotions();
-            Hints.Show($"Your flasks refill: {combat.Potions}/{combat.maxPotions}.", 3f);
+            Hints.Say($"Your flasks refill: {combat.Potions}/{combat.maxPotions}.", 3f);
         }
 
         // ------------------------------------------------------------------ energy pylons (background, lit per phase)

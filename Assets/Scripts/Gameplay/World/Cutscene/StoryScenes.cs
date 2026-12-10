@@ -24,8 +24,8 @@ namespace SoulRequiem.Gameplay
     ///     narrate line|line     dialogue box without a name, auto-advances pages
     ///     bubble WHO: line      overhead bubble (WHO = ren | NPC name in the npcs layer | X,Y), waits until read
     ///     hint line             hint line at the bottom of the screen
-    ///     shake AMP SECONDS     camera shake
-    ///     beat X,Y #colour N    N heartbeats: pulsing glow + light shake at tile (X,Y)
+    ///     shake AMP SECONDS     (ignored: story scenes no longer shake the screen)
+    ///     beat X,Y #colour N    N heartbeats: pulsing glow at tile (X,Y) (no camera shake)
     ///     glow X,Y #colour R SECONDS  glow (does not wait)
     ///     show name,name / hide name,name   show / hide Tiled objects
     ///     set flag              set a flag
@@ -90,7 +90,7 @@ namespace SoulRequiem.Gameplay
         {
             yield return null;
             dir = MapEncounterDirector.Instance;
-            if (dir == null || dir.mapRoot == null || dir.Flags == null) yield break;
+            if (dir == null || dir.mapRoot == null || dir.Flags == null) { SceneTransition.ReleaseBlack(0.45f); yield break; }
 
             foreach (var so in dir.mapRoot.GetComponentsInChildren<SuperObject>(true))
             {
@@ -124,12 +124,16 @@ namespace SoulRequiem.Gameplay
             }
             // the "start" scene takes the lock this very frame so other opening scenes (OpeningCutscene) wait
             // area replay test -> do not play, only apply the consequences (flags, show/hide, NPCs at their final spots)
+            bool opening = false;
             foreach (var s in scenes)
                 if (s.trigger == "start" && Ready(s))
                 {
                     if (DevSkipIntros) SkipSilently(s);
-                    else { Enqueue(s); Busy = true; }
+                    else { Enqueue(s); Busy = true; opening = true; }
                 }
+            // Title -> map load held the screen black (SceneTransition.HoldBlack): no opening script here -> fade the map in now;
+            // otherwise Play releases it after the script's first step (usually "fade out", which covers the screen itself).
+            if (!opening) SceneTransition.ReleaseBlack(0.45f);
             Debug.Log($"[Story] {scenes.Count} scenes in the map.");
             if (pendingKeep.HasValue) { var k = pendingKeep.Value; pendingKeep = null; DebugSkipOutside(k); }
         }
@@ -284,18 +288,9 @@ namespace SoulRequiem.Gameplay
                     case "say": step = Say(arg, 0f); break;
                     case "narrate": step = Say(":" + arg, 3.4f); break;
                     case "bubble": step = Bubble(arg); break;
-                    case "hint": Hints.Show(arg, 5f); break;
+                    case "hint": Hints.Say(arg, 5f); break;
                     case "sfx": SoulRequiem.Core.Sfx.Play2D(arg.Trim()); break; // sound - command: sfx <id>
-                    case "shake":
-                    {
-                        var a = arg.Split(' ');
-                        float amp = a.Length > 0 ? F(a[0], 0.03f) : 0.03f;
-                        // light shake (Ren says "the ground is moving"...) -> distant rumble + rattling gravel; strong shake -> earthquake
-                        if (amp <= 0.05f) { SoulRequiem.Core.Sfx.Play2D("tremor_soft"); SoulRequiem.Core.Sfx.Play2D("rock_fall", 0.45f); }
-                        else { SoulRequiem.Core.Sfx.Play2D("quake_rumble"); SoulRequiem.Core.Sfx.Play2D("rock_fall", 0.8f); }
-                        step = Shake(amp, a.Length > 1 ? F(a[1], 0.6f) : 0.6f);
-                        break;
-                    }
+                    case "shake": break;   // screen shake removed from story scenes by design; scripts may still contain the command
                     case "beat": step = Beat(arg); break;
                     case "glow": StartCoroutine(Glow(arg)); break;
                     case "show": CutsceneFx.Toggle(dir.mapRoot, arg, true); break;
@@ -330,6 +325,7 @@ namespace SoulRequiem.Gameplay
                     default: Debug.LogWarning($"[Story] '{s.name}': unknown command '{cmd}'"); break;
                 }
                 if (step != null) yield return step;
+                SceneTransition.ReleaseBlack(0f);   // first step done (e.g. "fade out" already covers the screen): drop the load hold, no flash
             }
             CleanUp(cam, oldSharp, combat);
         }
@@ -382,16 +378,6 @@ namespace SoulRequiem.Gameplay
             yield return Wait(secs);
         }
 
-        private IEnumerator Shake(float amp, float secs)
-        {
-            float next = 0f;
-            for (float t = 0f; t < secs; t += Time.deltaTime)
-            {
-                if (t >= next) { next = t + 0.09f; CameraFollow.KickMain(Random.insideUnitCircle, amp * (1f - t / secs), 0.14f); }
-                yield return null;
-            }
-        }
-
         private IEnumerator Beat(string arg)
         {
             var a = arg.Split(' ');
@@ -408,7 +394,6 @@ namespace SoulRequiem.Gameplay
                     l.intensity = 2.2f * k;
                     yield return null;
                 }
-                CameraFollow.KickMain(Random.insideUnitCircle, 0.02f, 0.12f);
                 if (i == n - 1 || i % 2 == 1) SoulRequiem.Core.Sfx.Play2D("rock_fall", 0.35f);   // a few pebbles rattle in rhythm
             }
             Destroy(l.gameObject);

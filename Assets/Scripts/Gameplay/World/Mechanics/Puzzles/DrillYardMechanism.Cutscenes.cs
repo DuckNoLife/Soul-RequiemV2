@@ -293,7 +293,7 @@ namespace SoulRequiem.Gameplay
             yield return Dismiss(squad);
             yield return SWait(1.2f);
             yield return EndScene();
-            Hints.Show("Sound the horn (T) to begin the drill.", 4f);
+            Hints.Say("Sound the horn (T) to begin the drill.", 4f);
             idleGreetAt = Time.time + 25f;
         }
 

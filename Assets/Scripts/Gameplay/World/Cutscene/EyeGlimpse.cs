@@ -108,7 +108,7 @@ namespace SoulRequiem.Gameplay
                 yield return Wait(2.6f);
             }
             if (combat != null) combat.FacingOverride = Vector2.zero;
-            Hints.Show(props.GetString("after_hint", ""), 5.5f);
+            Hints.Say(props.GetString("after_hint", ""), 5.5f);
             done = true;
         }
 

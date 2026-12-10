@@ -231,7 +231,7 @@ namespace SoulRequiem.Gameplay
             handBusy[hi] = false;
             if (aborted) yield break;
             if (planted.Count >= 2) StartR(RodField(planted));
-            if (!rodHinted) { rodHinted = true; Hints.Show("Strike a storm rod to hurl its charge at a fallen hand!", 3f); }
+            if (!rodHinted) { rodHinted = true; Hints.Say("Strike a storm rod to hurl its charge at a fallen hand!", 3f); }
             yield return Wait(0.4f);
         }
         private bool rodHinted;
@@ -626,7 +626,7 @@ namespace SoulRequiem.Gameplay
                 SkyBolt(at, 1f);
                 yield return Wait(0.15f);
             }
-            Hints.Show("Only the storm rods are calm - stay close to one.", 3f);
+            Hints.Say("Only the storm rods are calm - stay close to one.", 3f);
             const float Dur = 9f;
             float t0 = Time.time, nextAmb = 0f, nextAim = 0f, outsideFor = 0f;
             var calm = new List<SpriteRenderer>();

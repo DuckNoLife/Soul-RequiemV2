@@ -60,7 +60,11 @@ namespace SoulRequiem.Gameplay
             l.pointLightOuterRadius = Mathf.Max(0.05f, radius);
             l.pointLightInnerRadius = radius * 0.15f;
             l.intensity = intensity;
-            if (seconds > 0f) go.AddComponent<JuiceFade>().Begin(l, intensity, seconds);
+            if (seconds > 0f)
+            {
+                if (!FxLightBudget.TryTake(go, FxLightBudget.Kind.Flash)) l.enabled = false;   // over the cap: keep the object (callers tweak it), skip the GPU cost
+                go.AddComponent<JuiceFade>().Begin(l, intensity, seconds);
+            }
             return l;
         }
 

@@ -37,7 +37,7 @@ namespace SoulRequiem.Gameplay
             {
                 announced = true;
                 string h = Str("hint", "");
-                if (h.Length > 0) Hints.Show(h, 3f);
+                if (h.Length > 0) Hints.Say(h, 3f);
             }
 
             // instant moves (scene load / passage) give a huge speed -> skip that frame

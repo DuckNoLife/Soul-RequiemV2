@@ -55,6 +55,13 @@ namespace SoulRequiem.Gameplay
         public string CurrentZoneTitle { get; private set; }
         /// <summary>The player is standing in a rest point -> may swap skills.</summary>
         public bool AtCheckpoint => player != null && triggerHandler != null && triggerHandler.PlayerAtCheckpoint;
+
+        /// <summary>Mantra given by the rest point Ren is resting at (first rest only) - see MapTriggerHandler.TakeRestGift. Called by RequiemMenus.</summary>
+        public SkillDefinition TakeRestGift(out Vector2 at, out string say)
+        {
+            at = default; say = "";
+            return triggerHandler != null ? triggerHandler.TakeRestGift(out at, out say) : null;
+        }
         /// <summary>In the death phase -> respawning (death screen).</summary>
         public bool Respawning => respawning;
         /// <summary>The map's flag group (map property `flag_group`, default = scene name). A main map + side cellar in the same group
@@ -255,6 +262,13 @@ namespace SoulRequiem.Gameplay
                 }
             triggerHandler.RestoreFromFlags();
             ApplyStagesOnLoad();
+
+            // A zone restored as cleared never runs ClearZone again, so its zone-bound gates (zone_id without unlock_when,
+            // e.g. a door barred "while the dead still walk the hall") stayed shut forever after loading a save.
+            // Open them here, AFTER ApplyStagesOnLoad: zones of an unfinished trial were re-armed (cleared = false) and stay shut.
+            // GateAnimator snaps instead of animating during the first second of the scene, so this is silent.
+            foreach (var z in layout.Zones.Values)
+                if (z.cleared) gateCtl.OpenForClearedZone(z.id);
         }
 
         /// <summary>Re-equip the playthrough's katana (from the save / carried over from the previous map); lost -> back to the starting blade.</summary>
@@ -322,6 +336,7 @@ namespace SoulRequiem.Gameplay
             AddOnce<ArenaSeal>();                                      // boss arena: blocks the exits (invisible)
             if (npcs && FindFirstObjectByType<VillagerDirector>() == null) gameObject.AddComponent<VillagerDirector>();
             AddOnce<StoryScenes>();                                    // story scenes written as Tiled data (type "story")
+            AddOnce<OnboardingCoach>();                                // one-time mantra tips (NEW MANTRA, RECOVERING, surrounded) on every map
             if (HasPoint("intro_cam_1", true)) { AddOnce<OpeningCutscene>(); AddOnce<TutorialDirector>(); }   // Map 1 opening scene
             if (HasPoint("aftermath_door")) AddOnce<RaidAftermath>();  // scene after the raid
             if (HasPoint("landing_point")) AddOnce<LandingCutscene>(); // landing at the start of Map 2

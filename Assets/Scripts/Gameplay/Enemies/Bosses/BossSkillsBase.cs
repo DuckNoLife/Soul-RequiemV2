@@ -179,7 +179,7 @@ namespace SoulRequiem.Gameplay
 
         protected void Hint(string text, float s = 2.5f)
         {
-            Hints.Show(text, s);
+            Hints.Say(text, s);
         }
 
         protected static void Kick(Vector2 dir, float amp, float dur) => CameraFollow.KickMain(dir, amp, dur);

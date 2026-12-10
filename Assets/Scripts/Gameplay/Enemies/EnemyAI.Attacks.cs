@@ -221,7 +221,7 @@ namespace SoulRequiem.Gameplay
             if (hitPillar)
             {
                 Play("Recovery");
-                Hints.Show($"{displayName} smashed into the standing stone - strike now!", 2.5f);
+                Hints.Say($"{displayName} smashed into the standing stone - strike now!", 2.5f);
                 yield return Wait(pillarStun);
                 Play("Idle");
                 yield return Wait(cooldown);

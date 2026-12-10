@@ -217,7 +217,7 @@ namespace SoulRequiem.Gameplay
             busyAnim = true;
             ai.PlayState("Attack");
             Sfx.Play("registrar_quill", Pos, 0.9f);
-            if (!taughtStab) { taughtStab = true; Hints.Show("The quill falls where its shadow settles. Keep moving.", 3f); }
+            if (!taughtStab) { taughtStab = true; Hints.Say("The quill falls where its shadow settles. Keep moving.", 3f); }
             for (int i = 0; i < stabs && !Halt; i++)
             {
                 var jobs = new IEnumerator[Mathf.Max(1, perStab)];

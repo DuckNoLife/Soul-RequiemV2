@@ -45,7 +45,7 @@ namespace SoulRequiem.Gameplay
         {
             var y = Yard;
             if (y == null) return;
-            if (y.Passed) { Hints.Show("The horn is silent. This station is already passed.", 2f); return; }
+            if (y.Passed) { Hints.Say("The horn is silent. This station is already passed.", 2f); return; }
             if (!y.Ready) return;
             Sfx.Play("drill_horn", Rect.center);                                     // bugle call
             Ctx.Run(Toot());

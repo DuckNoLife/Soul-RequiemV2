@@ -80,7 +80,7 @@ namespace SoulRequiem.Gameplay
             {
                 if (t.type != MapSchema.ObjectType.Pickup) continue;
                 string item = t.props.GetString(MapSchema.Prop.Item, "potion");
-                if (item != "potion" && item != "flask_upgrade" && item != "green_tonic" && item != "skill_scroll") continue;
+                if (item != "potion" && item != "flask_upgrade" && item != "green_tonic" && item != "skill_scroll" && item != "flask_slot") continue;
                 var glow = ExitBeacon.Create(new Vector3(t.rect.center.x, t.rect.center.y, 0f), new Color(1f, 0.82f, 0.45f), 0.55f);
                 glow.name = "Pickup Glow " + t.name;
                 pickupGlow[t] = glow;
@@ -220,21 +220,21 @@ namespace SoulRequiem.Gameplay
         }
 
         /// <summary>The player is standing inside the checkpoint area.</summary>
-        public bool PlayerAtCheckpoint
+        public bool PlayerAtCheckpoint => CheckpointUnderPlayer() != null;
+
+        /// <summary>The rest point Ren stands at (null = none). Used by PlayerAtCheckpoint and TakeRestGift.</summary>
+        private MapTrigger CheckpointUnderPlayer()
         {
-            get
+            // standing right at the candle cluster (area edge) made [T] read the sign next to it -> rest area enlarged by 0.25 units
+            Vector2 p = director.Player != null ? (Vector2)director.Player.position : new Vector2(float.NaN, float.NaN);
+            foreach (var t in triggers)
             {
-                // standing right at the candle cluster (area edge) made [T] read the sign next to it -> rest area enlarged by 0.25 units
-                Vector2 p = director.Player != null ? (Vector2)director.Player.position : new Vector2(float.NaN, float.NaN);
-                foreach (var t in triggers)
-                {
-                    if (t.type != MapSchema.ObjectType.Checkpoint || silent.Contains(t)) continue;   // hidden points have no Rest prompt
-                    if (t.inside) return true;
-                    var r = t.rect;
-                    if (p.x >= r.xMin - 0.25f && p.x <= r.xMax + 0.25f && p.y >= r.yMin - 0.25f && p.y <= r.yMax + 0.25f) return true;
-                }
-                return false;
+                if (t.type != MapSchema.ObjectType.Checkpoint || silent.Contains(t)) continue;   // hidden points have no Rest prompt
+                if (t.inside) return t;
+                var r = t.rect;
+                if (p.x >= r.xMin - 0.25f && p.x <= r.xMax + 0.25f && p.y >= r.yMin - 0.25f && p.y <= r.yMax + 0.25f) return t;
             }
+            return null;
         }
 
         /// <summary>Position of player_start (if the map has one).</summary>
@@ -280,11 +280,12 @@ namespace SoulRequiem.Gameplay
                     director.SaveProgress();                          // lighting a campfire = saving the game
                     string noun = t.props.GetString("rest_noun", "shrine"); if (string.IsNullOrEmpty(noun)) noun = "shrine";
                     ShrineMarker.RestLabel = "Rest at the " + noun;
-                    // only ONE prompt: the HUD's [T] Rest at the campfire box. First time: that box gets an explanation line (ShrineMarker.Notice), no Hints.Show
-                    if (ShowCheckpointMarkers && !director.Flags.HasAll("tut_shrine"))   // no "lit - you wake at the last one you lit" line (respawn is automatic, nearest to where he fell)
+                    // only ONE prompt: the HUD's [T] Rest at the campfire box. The first rest point of the playthrough adds one explanation line
+                    // to that box (ShrineMarker.Notice). Respawning is automatic (nearest point), so the line only explains what resting gives.
+                    if (!director.Flags.HasAll("tut_shrine"))
                     {
                         director.Flags.Set("tut_shrine");
-                        ShrineMarker.Notice = char.ToUpperInvariant(noun[0]) + noun.Substring(1) + " lit - if you fall, you wake at the last one you lit. Resting restores health and flasks.";
+                        ShrineMarker.Notice = "Resting restores health and flasks, and saves your progress.";
                         ShrineMarker.NoticeUntil = Time.time + 7f;
                     }
                     break;
@@ -294,7 +295,7 @@ namespace SoulRequiem.Gameplay
                     if (AutoSign(t) && !director.Flags.Has("seen_" + t.name))
                     {
                         director.Flags.Set("seen_" + t.name);
-                        Hints.Show(t.props.GetString(MapSchema.Prop.HintText, ""), 4f);
+                        Hints.Say(t.props.GetString(MapSchema.Prop.HintText, ""), 4f);
                     }
                     break;
                 case MapSchema.ObjectType.Pickup:

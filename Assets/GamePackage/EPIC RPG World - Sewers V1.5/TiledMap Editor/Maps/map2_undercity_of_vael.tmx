@@ -4007,13 +4007,6 @@
    </properties>
    <point/>
   </object>
-  <object id="699" name="office_potion" type="pickup" x="3840" y="2227.2" width="70.4" height="57.6">
-   <properties>
-    <property name="item" value="potion"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="office"/>
-   </properties>
-  </object>
   <object id="1511" name="cult_fight" type="boss" x="64" y="2496" width="960" height="704">
    <properties>
     <property name="card_color" value="#55602c"/>
@@ -7349,20 +7342,13 @@
   <object id="1558" name="odo_chest" type="chest" x="448" y="2270" width="32" height="30">
    <properties>
     <property name="chest" value="cell_4_chest"/>
-    <property name="key_desc" value="Odo's sealed tonic, still good after all these years. Drunk on the spot - your flask belt now holds one more flask."/>
-    <property name="key_icon" value="item_flask"/>
-    <property name="key_id" value="odo_tonic"/>
-    <property name="key_kind" value="Tool"/>
-    <property name="key_name" value="Odo's Tonic"/>
-    <property name="key_stats" value="Flask capacity:+1"/>
     <property name="locked_say" value="Locked. Odo's chest... the chart said he hid the key somewhere."/>
     <property name="mechanic" value="chest"/>
-    <property name="potions_max" type="int" value="1"/>
     <property name="requires_key" value="odo_key"/>
     <property name="skill_id" value="ichor_flask"/>
-    <property name="skill_text" value="Under the tonic, sealed in green wax: a feeder's recipe - BLIGHT FLASK. Throw raw Ether to corrode whatever stands in it. Press {mantras} to attune it."/>
+    <property name="skill_text" value="Under the tonic, sealed in green wax: a feeder's recipe - BLIGHT FLASK. Throw raw Ether to corrode whatever stands in it."/>
     <property name="style" value="2"/>
-    <property name="text" value="Odo's tonic chest: a sealed flask, still good. You can carry one more flask now."/>
+    <property name="text" value="Odo's tonic chest. The tonic inside turned long ago - but something under it is still sealed."/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
    </properties>
   </object>
@@ -7377,7 +7363,7 @@
     <property name="mechanic" value="chest"/>
     <property name="sets" value="vault_key"/>
     <property name="skill_id" value="sever_draw"/>
-    <property name="skill_text" value="Tucked inside the Vessel dossier: a bladewright's secret scroll - SEVERING DRAW. Dash through your foes and cut them all in one stroke. Press {mantras} to attune it."/>
+    <property name="skill_text" value="Tucked inside the Vessel dossier: a bladewright's secret scroll - SEVERING DRAW. Dash through your foes and cut them all in one stroke."/>
     <property name="style" value="3"/>
     <property name="text" value="Inside, on the Vessel dossier: a black iron key set with a Choir seal."/>
     <property name="unity:IsTrigger" type="bool" value="true"/>

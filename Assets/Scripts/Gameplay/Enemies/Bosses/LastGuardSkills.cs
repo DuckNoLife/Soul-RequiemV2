@@ -105,7 +105,7 @@ namespace SoulRequiem.Gameplay
             if (Time.time - hintAt > 40f)
             {
                 hintAt = Time.time;
-                Hints.Show("The shield turns your blade. Strike when he attacks, get behind him, or keep hammering until it cracks.", 4f);
+                Hints.Say("The shield turns your blade. Strike when he attacks, get behind him, or keep hammering until it cracks.", 4f);
             }
         }
 
@@ -360,7 +360,7 @@ namespace SoulRequiem.Gameplay
             aura = SpriteVfx.SpawnAttached("lg_aura_back", transform, Scale, Layer, Order - 1, 12f, 9999f);     // moss Ether: glow at the feet + rising motes
             auraFront = SpriteVfx.SpawnAttached("lg_aura_front", transform, Scale, Layer, Order + 1, 12f, 9999f);
             CameraFollow.KickMain(Vector2.down, 0.06f, 0.35f);
-            Hints.Show("He casts the shield aside.", 2.5f);
+            Hints.Say("He casts the shield aside.", 2.5f);
             ai.PlayState("Idle", true);
             nextWhirl = Time.time + 0.8f; nextTriple = Time.time + 2f; nextLeap = Time.time + 3.5f;
             yield return ai.WaitFor(0.4f);

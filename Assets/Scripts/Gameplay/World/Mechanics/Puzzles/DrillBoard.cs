@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace SoulRequiem.Gameplay
 {
@@ -7,6 +8,9 @@ namespace SoulRequiem.Gameplay
     /// Writers: DrillYardMechanism (Burlap's Proving Grounds), AbsalomHallMechanism, RegistrarSkills (.Phases). The HUD only reads. Active = false -> hidden.
     /// Each station has a clear GOAL ("LANTERNS 1 / 3") + progress bar, a CLOCK (optional) and Morale = the station's LIVES (3, HUD shows "LIVES");
     /// out of lives = replay the station. Compact 640 x 64 board (RequiemHUD.BuildDrill). SceneMusic plays boss_burlap while Active in the Drill Yard.
+    /// The board is static, so it outlives the scene that wrote it: leaving a fight mid-way (title menu -> New Game, F10 jump, death -> reload)
+    /// used to carry e.g. "PHASE 5/5 LAST GRASP · VESSEL" into Map 1. Every scene load now clears it (<see cref="Clear"/>, same pattern as TimeStop);
+    /// writers call Begin() again when their fight or station really starts.
     /// </summary>
     public static class DrillBoard
     {
@@ -47,6 +51,23 @@ namespace SoulRequiem.Gameplay
         /// <summary>Board labels — drill yard "STN" / "LIVES" / "BURLAP"; Absalom "PHASE" / "HALO" / "ABSALOM". Begin() resets the defaults.</summary>
         public static string StationLabel = "STN", PipLabel = "LIVES", ShoutName = "BURLAP";
         public static float ShoutUntil = -99f;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Boot()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private static void OnSceneLoaded(Scene s, LoadSceneMode m) => Clear();
+
+        /// <summary>Hide the board and forget everything a previous fight / station wrote (called on every scene load).</summary>
+        public static void Clear()
+        {
+            Begin(1, "", 3);
+            Active = false; Stations = 3;
+            Result = ""; ResultTime = -99f; CommandTime = -99f;
+        }
 
         public static void Say(string text, Color c) { Pop = text; PopColor = c; PopTime = Time.time; }
         public static void Yell(string text, float seconds) { Shout = text ?? ""; ShoutUntil = Time.time + seconds; }

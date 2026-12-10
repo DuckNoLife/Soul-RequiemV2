@@ -530,6 +530,16 @@
     <property name="unless" value="kroven_post"/>
    </properties>
   </object>
+  <object id="89" name="book_rampart" type="pickup" x="412.8" y="540.8" width="44.8" height="32">
+   <properties>
+    <property name="book" value="rampart"/>
+    <property name="hint_text" value="The Rampart Forms. Stand your ground: after a breath without moving, you take less damage until you step again."/>
+    <property name="item" value="skill_book"/>
+    <property name="marker" type="bool" value="true"/>
+    <property name="unity:IsTrigger" type="bool" value="true"/>
+    <property name="zone_id" value="k5"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup id="15" name="gates">
   <properties>
@@ -1032,17 +1042,6 @@
     <property name="unity:IsTrigger" type="bool" value="true"/>
    </properties>
   </object>
-  <object id="42" name="hall_thief" type="note" x="1017.6" y="620.8" width="64" height="51.2">
-   <properties>
-    <property name="mechanic" value="note"/>
-    <property name="range" type="float" value="1.2"/>
-    <property name="text" value="Not Kroven. A Miravel buckle, a sack of nothing, a crowbar.\n\nWhoever came looking for the King's sword after the war learned what the alcoves in this hall are for. Too late."/>
-    <property name="title" value="Flattened Bones"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="verb" value="Read"/>
-   <property name="prompt_at" value="32.60,19.46"/>
-   </properties>
-  </object>
   <object id="44" name="torch_235_170" type="light" x="739" y="517.8" width="32" height="32">
    <properties>
     <property name="anim" value="flicker"/>
@@ -1109,17 +1108,6 @@
     <property name="style" type="int" value="1"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="warn_seconds" type="float" value="0.5"/>
-   </properties>
-  </object>
-  <object id="53" name="sluice_guard" type="note" x="1369.6" y="160" width="60.8" height="60.8">
-   <properties>
-    <property name="mechanic" value="note"/>
-    <property name="range" type="float" value="1.2"/>
-    <property name="text" value="He took off his helm and set it beside him, very straight, and sat with his back to the iron.\n\nScratched on the helm: NINE OF US CAME DOWN. THE SPIKES ARE FOR THEM, NOT FOR US. WE KNOW THE STEP.\n\nThe step: wait for the iron to sink, then walk behind it."/>
-    <property name="title" value="A Guard Who Sat Down"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="verb" value="Read"/>
-   <property name="prompt_at" value="43.60,4.98"/>
    </properties>
   </object>
   <object id="55" name="torch_375_50" type="light" x="1120" y="142.8" width="32" height="32">
@@ -1224,16 +1212,6 @@
     <property name="off_when" value="ironcrown_taken"/>
     <property name="radius" type="float" value="2"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
-   </properties>
-  </object>
-  <object id="89" name="book_rampart" type="pickup" x="412.8" y="540.8" width="44.8" height="32">
-   <properties>
-    <property name="book" value="rampart"/>
-    <property name="hint_text" value="The Rampart Forms. Stand your ground: after a breath without moving, you take less damage until you step again."/>
-    <property name="item" value="skill_book"/>
-    <property name="marker" type="bool" value="true"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="k5"/>
    </properties>
   </object>
   <object id="90" name="rest_candle" type="light" x="384" y="547.2" width="32" height="32">

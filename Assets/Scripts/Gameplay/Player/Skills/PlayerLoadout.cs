@@ -110,7 +110,7 @@ namespace SoulRequiem.Gameplay
             var st = GetComponent<PlayerStatus>();
             if (st != null && st.Silenced)
             {
-                Hints.Show("Your mantras are sealed!", 1.2f);
+                Hints.Say("Your mantras are sealed!", 1.2f);
                 return false;
             }
             if (st != null && st.MantrasBound) { st.SayRestraint(st.MantraSealText); return false; }   // sealed by the map (MapRestraint)

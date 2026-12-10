@@ -99,6 +99,7 @@ namespace SoulRequiem.Gameplay
         private void FlashLight(Vector2 at, Color col, float radius, float intensity, float seconds)
         {
             var go = GlowAt(at, col, radius, intensity, 0f);
+            if (!FxLightBudget.TryTake(go, FxLightBudget.Kind.Flash)) go.GetComponent<Light2D>().enabled = false;   // cap on effect lights (FxLightBudget)
             Ctx.Run(FadeLight(go, intensity, seconds));
         }
 

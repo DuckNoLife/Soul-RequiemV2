@@ -172,7 +172,7 @@ namespace SoulRequiem.Gameplay
         public override void Tick(Vector2 playerPos, bool inside)
         {
             if (grid == null || Done) return;
-            if (inside && !hinted) { hinted = true; Hints.Show(Str("hint", "Push the crates onto the pressure plates. Walk into a crate to shove it. Stuck? Pull the reset lever."), 5f); }
+            if (inside && !hinted) { hinted = true; Hints.Say(Str("hint", "Push the crates onto the pressure plates. Walk into a crate to shove it. Stuck? Pull the reset lever."), 5f); }
             Vector2 mv = GameInput.Move;
             Vector2Int dir = Vector2Int.zero;
             if (mv.sqrMagnitude > 0.25f) dir = Mathf.Abs(mv.x) > Mathf.Abs(mv.y) ? new Vector2Int(mv.x > 0f ? 1 : -1, 0) : new Vector2Int(0, mv.y > 0f ? -1 : 1);   // Tiled tiles: y points down
@@ -247,7 +247,7 @@ namespace SoulRequiem.Gameplay
             {
                 k.Shake = 1f;
                 if (Time.time >= nextThunk) { nextThunk = Time.time + 0.4f; Sfx.Play("hit_wood", Center(k.Cell), 0.35f); }
-                if (InGrid(to) && grid[to.x, to.y] == '-' && Time.time >= nextHint) { nextHint = Time.time + 6f; Hints.Show("The crate won't fit through the gap between the shelves.", 2.5f); }
+                if (InGrid(to) && grid[to.x, to.y] == '-' && Time.time >= nextHint) { nextHint = Time.time + 6f; Hints.Say("The crate won't fit through the gap between the shelves.", 2.5f); }
                 return false;
             }
             Ctx.Run(Slide(k, to));

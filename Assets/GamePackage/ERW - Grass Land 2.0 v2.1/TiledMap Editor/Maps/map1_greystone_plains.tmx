@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="128" height="88" tilewidth="32" tileheight="32" infinite="0" nextlayerid="28" nextobjectid="4458">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="128" height="88" tilewidth="32" tileheight="32" infinite="0" nextlayerid="28" nextobjectid="4460">
  <tileset firstgid="1" source="../Tilesets/Tileset-Terrain-new grass.tsx"/>
  <tileset firstgid="3961" source="../Tilesets/Tileset-Terrain-new grass - transparency.tsx"/>
  <tileset firstgid="7921" source="../Tilesets/platform - water to grass(transparency) - river orientation.tsx"/>
@@ -4088,25 +4088,14 @@
   </object>
   <object id="3020" name="z0_fire" type="checkpoint" x="3315.07" y="1701.52" width="134.4" height="108.8">
    <properties>
+    <property name="gift_flag" value="learned_ground_slam"/>
+    <property name="gift_say" value="Someone tucked a mantra scroll under the hearth stones... Earthshatter. The ground hums as I read it."/>
+    <property name="gift_skill" value="ground_slam"/>
     <property name="rest_noun" value="campfire"/>
     <property name="stage" value="brook"/>
     <property name="stage_name" value="Brookside Trail"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="zone_id" value="z0"/>
-   </properties>
-  </object>
-  <object id="3021" name="z0_falls" type="sign" x="2912" y="1523.2" width="96" height="64">
-   <properties>
-    <property name="hint_text" value="The falls run green at the edges. Whatever fouls the water is up on the high ground."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="z0"/>
-   </properties>
-  </object>
-  <object id="3023" name="z1_border" type="sign" x="1697.47" y="1548.13" width="64" height="64">
-   <properties>
-    <property name="hint_text" value="A goblin war totem. Greystone land begins here."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="z1"/>
    </properties>
   </object>
   <object id="3025" name="z2_fire" type="checkpoint" x="992.853" y="1582.32" width="134.4" height="108.8">
@@ -4128,13 +4117,11 @@
   <object id="3029" name="z2b_flask" type="pickup" x="99.2" y="1630.72" width="83.2" height="48">
    <properties>
     <property name="flag" value="z2b_flask_taken"/>
-    <property name="hint_text" value="Hob's chest: a spare flask (+1) and an old mantra scroll. You learned EARTHSHATTER."/>
-    <property name="item" value="skill_scroll"/>
-    <property name="learn_flag" value="learned_ground_slam"/>
+    <property name="hint_text" value="Hob's spare flask. One more drink between fires."/>
+    <property name="item" value="flask_slot"/>
     <property name="locked_text" value="The bear watches you from the dark. Nothing gets near that chest while it lives."/>
     <property name="potions" type="int" value="1"/>
     <property name="requires" value="z2b_cleared"/>
-    <property name="skill_id" value="ground_slam"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="zone_id" value="z2b"/>
    </properties>
@@ -4195,20 +4182,6 @@
    <property name="prompt_at" value="108.62,72.50"/>
    </properties>
   </object>
-  <object id="4381" name="z0_tracks" type="sign" x="3232" y="1907.2" width="144" height="83.2">
-   <properties>
-    <property name="hint_text" value="Boot prints in the mud, spilled grain, drops of pitch from a torch. The raiders fled north along the stream - toward Greystone land."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="z0"/>
-   </properties>
-  </object>
-  <object id="4384" name="z2_cave_mouth" type="sign" x="876.8" y="1312" width="134.4" height="51.2">
-   <properties>
-    <property name="hint_text" value="Claw marks gouged into the stone, and a warm, rotten breath rising from below. Something breeds down there - and it is hungry."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="z2"/>
-   </properties>
-  </object>
   <object id="4388" name="grok_tusk" type="pickup" x="3507.2" y="640" width="76.8" height="51.2">
    <properties>
     <property name="flag" value="grok_tusk"/>
@@ -4224,7 +4197,7 @@
   </object>
   <object id="4398" name="z2_hob_note" type="sign" x="745.6" y="1740.8" width="83.2" height="51.2">
    <properties>
-    <property name="hint_text" value="A note nailed to the post: &quot;The bear took the old copper mine - and my iron chest by the shaft. In it: a spare flask and the mantra scroll my father brought down from the old cloister on the ruins road. I can't read the thing. Whoever puts that brute down, keep them both. And leave the caved-in shaft be. My father worked the deep vein behind it until the day he heard something down there that clicked whenever he moved, and went quiet when he stood still. He brought the roof down on it himself. - Hob of Millbrook&quot;"/>
+    <property name="hint_text" value="A note nailed to the post: &quot;The bear took the old copper mine - and my iron chest by the shaft. In it: the spare flask my father carried on the deep shifts. Whoever puts that brute down, keep it. And leave the caved-in shaft be. My father worked the deep vein behind it until the day he heard something down there that clicked whenever he moved, and went quiet when he stood still. He brought the roof down on it himself. - Hob of Millbrook&quot;"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="zone_id" value="z2"/>
    <property name="prompt_at" value="24.60,52.16"/>
@@ -4296,26 +4269,20 @@
     <property name="unity:IsTrigger" type="bool" value="true"/>
    </properties>
   </object>
+  <object id="4459" name="brook_bridge_lock" type="turn_back" x="3017.6" y="1612.8" width="16" height="83.2">
+   <properties>
+    <property name="only_from" value="east"/>
+    <property name="requires" value="learned_ground_slam"/>
+    <property name="say" value="The raiders crossed here... I'll catch my breath at that campfire before I follow."/>
+    <property name="unity:IsTrigger" type="bool" value="true"/>
+   </properties>
+  </object>
   <object id="4419" name="village_north_lock" type="turn_back" x="3200" y="2057.6" width="608" height="32">
    <properties>
     <property name="locked_text" value="Millbrook is still burning. I can't just walk away."/>
     <property name="requires" value="todd_greeted"/>
     <property name="say" value="Not now... these people need help first."/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
-   </properties>
-  </object>
-  <object id="4424" name="z2_north_lock" type="turn_back" x="1168" y="1324.8" width="192" height="32">
-   <properties>
-    <property name="requires" value="z2b_flask_taken"/>
-    <property name="say" value="That camp's crawling with hexers. Hob's mantra scroll first - the old mine is west."/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-   </properties>
-  </object>
-  <object id="4438" name="z0_secret_potion" type="pickup" x="3468.8" y="1536" width="32" height="32">
-   <properties>
-    <property name="item" value="potion"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="zone_id" value="z0"/>
    </properties>
   </object>
   <object id="4439" name="z4_secret_flask" type="pickup" x="1689.6" y="384" width="32" height="32">
@@ -4341,22 +4308,6 @@
     <property name="trigger" value="start"/>
     <property name="unity:IsTrigger" type="bool" value="true"/>
     <property name="unless" value="intro_done"/>
-   </properties>
-  </object>
-  <object id="4452" name="tremor_caves" type="story" x="64" y="64" width="32" height="32">
-   <properties>
-    <property name="script" value="shake 0.05 1.4\nbubble ren: The ground... it's moving. Like something down there is turning in its sleep.\nhint Deep below Greystone, something stirs."/>
-    <property name="trigger" value="flag"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="when" value="z2_cleared"/>
-   </properties>
-  </object>
-  <object id="4453" name="tremor_ruins" type="story" x="64" y="96" width="32" height="32">
-   <properties>
-    <property name="script" value="shake 0.04 1.2\nbubble ren: Again. Stronger this time - and closer to that ring of stones."/>
-    <property name="trigger" value="flag"/>
-    <property name="unity:IsTrigger" type="bool" value="true"/>
-    <property name="when" value="z4_started"/>
    </properties>
   </object>
   <object id="4454" name="ring_look" type="story" x="3008" y="384" width="128" height="320">
@@ -4414,7 +4365,7 @@
    <properties>
     <property name="collider_kind" value="gate"/>
     <property name="starts_closed" type="bool" value="true"/>
-    <property name="unlock_when" value="z2_cleared,z2b_flask_taken"/>
+    <property name="unlock_when" value="z2_cleared"/>
     <property name="zone_id" value="z2"/>
    </properties>
   </object>
@@ -4572,6 +4523,11 @@
     <property name="collider_kind" value="prop"/>
    </properties>
    <polygon points="0,0 3.25,0.87 5.63,3.25 6.5,6.5 5.63,9.75 3.25,12.13 0,13 -35,13 -38.25,12.13 -40.63,9.75 -41.5,6.5 -40.63,3.25 -38.25,0.87 -35,0"/>
+  </object>
+  <object id="4458" name="crate raid tracks" type="obstacle" x="3361.4" y="1870.8" width="26" height="14">
+   <properties>
+    <property name="collider_kind" value="prop"/>
+   </properties>
   </object>
   <object id="3095" name="crate 12" type="obstacle" x="3463" y="1854" width="26" height="14">
    <properties>

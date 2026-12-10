@@ -58,8 +58,8 @@ namespace SoulRequiem.Gameplay
             yield return W(0.4f);
             while (Frozen && !Halt) yield return null;                 // wait for the boss name card
             int start = Mathf.Clamp(chapter / 3, 0, Phases - 1);
-            if (start > 0) Hints.Show("The Registrar turns back to Part " + PhaseRoman[start] + ".", 3f);
-            else Hints.Show("Survive his three drafts. In the Margin, every potion you drink feeds his book instead of you.", 4.5f);
+            if (start > 0) Hints.Say("The Registrar turns back to Part " + PhaseRoman[start] + ".", 3f);
+            else Hints.Say("Survive his three drafts. In the Margin, every potion you drink feeds his book instead of you.", 4.5f);
 
             for (part = start; part < Phases && !Halt; part++)
             {
@@ -172,7 +172,7 @@ namespace SoulRequiem.Gameplay
             if (phaseRunning || phaseT < phaseDur) phaseDur += flaskPenalty;
             else pendingPenalty += flaskPenalty;
             DrillBoard.Say("+" + Mathf.RoundToInt(flaskPenalty) + "s  THE BOOK DRINKS", MarginArt.Violet);
-            Hints.Show("The Margin drinks your potion. The Registrar writes more of this page.", 3f);
+            Hints.Say("The Margin drinks your potion. The Registrar writes more of this page.", 3f);
         }
 
         // ------------------------------------------------------------------ move picker

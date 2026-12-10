@@ -189,7 +189,7 @@ namespace SoulRequiem.Gameplay
             abs.Flash(Azure, 0.8f);
             Sfx.Play("ward_break", abs.Pos, 0.9f);
             Sfx.Play("glass_break", abs.Pos, 0.6f);
-            SpriteVfx.Spawn("duo_ice_burst", abs.Body, 0.9f, Layer, Order + 3, false, 16f, false);
+            SpriteVfx.Spawn("holy_crack", abs.Body, 1.4f, Layer, Order + 3, false, 16f, false);   // the halo cracks: holy glass, not ice
             CameraFollow.KickMain(Vector2.down, 0.08f, 0.3f);
             Bark(p == FlockPhase ? "The faithful fall. Then the lamps will answer for them." : "...Enough. Let the Litany weigh what is left of you.", 3f);
             RefillFlasks();
@@ -203,11 +203,11 @@ namespace SoulRequiem.Gameplay
             int before = combat.Potions;
             combat.RefillPotions();
             int got = combat.Potions - before;
-            Hints.Show(got > 0 ? $"The halo's light fills your flasks: {combat.Potions}/{combat.maxPotions}." : $"Flasks full: {combat.Potions}/{combat.maxPotions}.", 3f);
+            Hints.Say(got > 0 ? $"The halo's light fills your flasks: {combat.Potions}/{combat.maxPotions}." : $"Flasks full: {combat.Potions}/{combat.maxPotions}.", 3f);
             if (Ctx.Player != null)
             {
                 Sfx.Play("mantra_ichorflask", Ctx.Player.position, 0.55f);
-                SpriteVfx.Spawn("duo_ice_burst", (Vector2)Ctx.Player.position + Vector2.up * 0.35f, 0.45f, Layer, Order + 3, false, 16f, false);
+                SpriteVfx.Spawn("pickup_glint", (Vector2)Ctx.Player.position + Vector2.up * 0.35f, 1f, Layer, Order + 3, false, 15f, false);   // flasks refilled = pickup glint
             }
         }
 

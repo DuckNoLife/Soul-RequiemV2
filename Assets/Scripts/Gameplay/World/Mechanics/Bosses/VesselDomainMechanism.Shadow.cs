@@ -182,7 +182,7 @@ namespace SoulRequiem.Gameplay
                 yield return Wait(0.18f);
             }
             jawHold = -1f;
-            if (!orbHinted) { orbHinted = true; Hints.Show("Strike an umbral orb to burst it before it reaches you.", 3f); }
+            if (!orbHinted) { orbHinted = true; Hints.Say("Strike an umbral orb to burst it before it reaches you.", 3f); }
             yield return Wait(1.6f);
         }
 
@@ -469,7 +469,7 @@ namespace SoulRequiem.Gameplay
                 Tether(tether, tetherCore, side, g.transform.position, topH, u); if (glow != null) glow.transform.position = g.transform.position + Vector3.up * 0.8f;
                 yield return null;
             }
-            if (!anvilHinted) { anvilHinted = true; Hints.Show("When the anvil lands, its chain glows blue - cut it, and the hand that pulls it falls.", 4f); }
+            if (!anvilHinted) { anvilHinted = true; Hints.Say("When the anvil lands, its chain glows blue - cut it, and the hand that pulls it falls.", 4f); }
 
             float end = Time.time + Float("anvil_seconds", 10f);
             bool shattered = false;
@@ -717,7 +717,7 @@ namespace SoulRequiem.Gameplay
             DrillBoard.Yell("Let the last light go out.", 1.8f);
             Roar(1.2f);
             eclipseOn = true;
-            Hints.Show("Eclipse: the dark reaches up under your feet. Keep moving - and both watchtowers are searching.", 3.5f);
+            Hints.Say("Eclipse: the dark reaches up under your feet. Keep moving - and both watchtowers are searching.", 3.5f);
             float dur = Float("eclipse_seconds", 10f), t0 = Time.time, nextGrasp = Time.time + 1.4f, nextOrb = Time.time + 1f;
             while (!aborted && Time.time - t0 < dur)
             {

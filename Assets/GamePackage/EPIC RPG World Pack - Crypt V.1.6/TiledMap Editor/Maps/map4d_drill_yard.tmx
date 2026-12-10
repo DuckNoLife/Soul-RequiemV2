@@ -7,6 +7,7 @@
   <property name="flag_group" value="Map4_CatacombsOfNaming"/>
   <property name="mantra_seal_text" value="Your mantras are bound. The binding drinks every word."/>
   <property name="mantra_seal_until" value="m4_mantras_free"/>
+  <property name="no_minimap" type="bool" value="true"/>
  </properties>
  <tileset firstgid="1" source="../Tilesets/Tileset-Terrain.tsx"/>
  <tileset firstgid="2901" source="../Tilesets/Tileset - wall 1.tsx"/>

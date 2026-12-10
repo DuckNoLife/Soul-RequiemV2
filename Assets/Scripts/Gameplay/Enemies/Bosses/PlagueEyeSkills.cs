@@ -169,6 +169,8 @@ namespace SoulRequiem.Gameplay
             yield return ai.WaitFor(0.3f);
         }
 
+        private const float BoltDepthSortAfter = 1.6f;   // world units (5 tiles) from the Eye: clear of the pit rim
+
         private void Fire(Vector2 dir)
         {
             if (ai.projectilePrefab == null) return;
@@ -182,6 +184,9 @@ namespace SoulRequiem.Gameplay
             p.radius *= boltScale * 0.8f;
             var bsr = go.GetComponent<SpriteRenderer>();
             if (bsr != null) { bsr.color = boltColor; ai.MatchSorting(bsr, 4); }
+            // drawn over the Eye while leaving the pit, then depth-sorted with the arena (passes behind the 4 pillars' shafts;
+            // it still breaks on a pillar's footprint collider). Distance = a little past the pit rim from the Eye.
+            if (bsr != null && ai.Body != null) p.SortWithWorldAfter(BoltDepthSortAfter, ai.Body.sortingOrder);
             p.Ignore(ignore);
             p.Launch(dir, boltSpeed, boltDamage);
         }

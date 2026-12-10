@@ -69,7 +69,7 @@ namespace SoulRequiem.Gameplay
             yield return new WaitForSeconds(1.3f);
             for (float t = 0f; t < 0.6f; t += Time.deltaTime) { rig.JawOpen = 1f - t / 0.6f; yield return null; }
             rig.JawOpen = 0f;
-            Hints.Show("Your mantras were torn out with the relics.", 4f);
+            Hints.Say("Your mantras were torn out with the relics.", 4f);
             yield return new WaitForSeconds(0.6f);
 
             yield return Say("Wake, Vessel. Wear what he carried.", 2.8f);
@@ -137,7 +137,7 @@ namespace SoulRequiem.Gameplay
             Sfx.Play("glass_break", to, 0.5f);
             BossJuice.Flash(to, VesselViolet, 2.8f, 2.6f, 0.45f);
             BossJuice.Shake(1);
-            Hints.Show(hint, 2.2f);
+            Hints.Say(hint, 2.2f);
             yield return new WaitForSeconds(0.9f);
         }
 

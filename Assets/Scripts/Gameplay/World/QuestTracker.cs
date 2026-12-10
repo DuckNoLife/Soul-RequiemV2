@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using SoulRequiem.Core;
+using SuperTiled2Unity;
 
 namespace SoulRequiem.Gameplay
 {
@@ -44,8 +45,10 @@ namespace SoulRequiem.Gameplay
         }
         [Serializable] public class Area { public float x, y, w, h; public string label = ""; }
         /// <summary>Temporary waypoint (e.g. the first campfire): once flags `when` are set and flag `done` is not, the arrow / minimap / sub-line
-        /// point here instead of the current step's target (the quest title stays the same).</summary>
-        [Serializable] public class Detour { public string label = "", when = "", done = ""; public float x, y; }
+        /// point here instead of the current step's target (the quest title stays the same).
+        /// `optional` = true (side content, e.g. Hob's chest in the bear's mine): only a line in the quest panel's sub-list - the arrow and the
+        /// minimap keep pointing at the main objective.</summary>
+        [Serializable] public class Detour { public string label = "", when = "", done = ""; public float x, y; public bool optional; }
         [Serializable] public class Data
         {
             public float ppt = 4f;
@@ -120,11 +123,27 @@ namespace SoulRequiem.Gameplay
                 try { data = JsonUtility.FromJson<Data>(ta.text); }
                 catch (Exception e) { Debug.LogWarning($"[Quest] Failed to read Quests/{scene}.json: {e.Message}"); }
             }
-            else Debug.LogWarning($"[Quest] No Resources/Quests/{scene}.json - quest tracking off.");
+            else Missing(MapFlag("no_quest"), $"[Quest] No Resources/Quests/{scene}.json - quest tracking off.");
             if (data == null) data = new Data();
             Minimap = Resources.Load<Texture2D>("Minimap/" + scene);
             if (Minimap != null) { Minimap.filterMode = FilterMode.Point; Minimap.wrapMode = TextureWrapMode.Clamp; }
-            else Debug.LogWarning($"[Quest] No Resources/Minimap/{scene}.png - minimap hidden.");
+            else Missing(MapFlag("no_minimap"), $"[Quest] No Resources/Minimap/{scene}.png - minimap hidden.");
+        }
+
+        /// <summary>A missing quest file / minimap is only a warning when the map is supposed to have one: arenas and side scenes
+        /// (The Margin, The Unwritten, the Drill Yard...) carry the Tiled map property `no_quest` / `no_minimap` = true.</summary>
+        private static void Missing(bool expected, string message)
+        {
+            if (expected) Debug.Log(message);
+            else Debug.LogWarning(message);
+        }
+
+        /// <summary>Bool property of the Tiled map itself (SuperMap's custom properties), false when absent.</summary>
+        private static bool MapFlag(string name)
+        {
+            var sm = FindFirstObjectByType<SuperMap>();
+            var mp = sm != null ? sm.GetComponent<SuperCustomProperties>() : null;
+            return mp != null && mp.GetBool(name, false);
         }
 
         private void OnDestroy() { if (Instance == this) Instance = null; }
@@ -236,12 +255,17 @@ namespace SoulRequiem.Gameplay
             DoneCount = done;
             TotalCount = total > 1 ? total : 0;
             if (data.detours != null)
+            {
+                bool redirected = false;
                 foreach (var dt in data.detours)
-                    if (Flags(dt.when) && !Flags(dt.done))
-                    {
-                        HasTarget = true; TargetTile = new Vector2(dt.x, dt.y); Label = dt.label;
-                        break;
-                    }
+                {
+                    if (!Flags(dt.when) || Flags(dt.done)) continue;
+                    if (dt.optional) { Checks.Add(new Check { text = dt.label }); continue; }
+                    if (redirected) continue;
+                    redirected = true;
+                    HasTarget = true; TargetTile = new Vector2(dt.x, dt.y); Label = dt.label;
+                }
+            }
             if (HasTarget) TargetWorld = TileToWorld(TargetTile);
             // a running mechanism's temporary objective (minigame) replaces the current step on the panel + the target arrow
             if (QuestGuide.Active)

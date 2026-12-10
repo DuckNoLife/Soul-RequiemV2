@@ -70,7 +70,7 @@ namespace SoulRequiem.Gameplay
                 {
                     var s = plan[idx++];
                     // big self-lit light lance, flashes on appearing; solid gold line shows its flight path
-                    var b = BigShot("abs_still_lance", s.pos, s.vel, Sun, 1f, 11f, 0.16f, 3f, "abs_ice_shatter", 1f, new Color(1f, 0.9f, 0.55f));
+                    var b = BigShot("abs_still_lance", s.pos, s.vel, Sun, 1f, 11f, 0.16f, 3f, "holy_crack", 1f, new Color(1f, 0.9f, 0.55f));
                     b.held = true;
                     b.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(s.vel.y, s.vel.x) * Mathf.Rad2Deg);
                     placed.Add(b);
@@ -159,7 +159,7 @@ namespace SoulRequiem.Gameplay
             if (aborted) yield break;
             foreach (var top in cols)
             {
-                BigShot("abs_still_lance", top, Vector2.down * 9f, Sun, 1f, 11f, 0.16f, 1.2f, "abs_ice_shatter", 1f, new Color(1f, 0.9f, 0.55f));
+                BigShot("abs_still_lance", top, Vector2.down * 9f, Sun, 1f, 11f, 0.16f, 1.2f, "holy_crack", 1f, new Color(1f, 0.9f, 0.55f));
                 Muzzle(top, Vector2.down, Sun, 1.4f);
             }
             Shake(1);

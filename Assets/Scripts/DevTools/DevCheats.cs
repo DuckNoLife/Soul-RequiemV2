@@ -498,6 +498,7 @@ namespace SoulRequiem.DevTools
                 sb.Append("\n<b>State</b>\n");
                 sb.Append($"God: {(god ? "ON" : "off")}    Walls: {(ghost ? "GHOST" : "solid")}    Speed: {Speed:0.##}x    Damage log: {(logDamage ? "ON" : "off")}\n");
                 sb.Append($"FPS: {1000f / Mathf.Max(0.1f, frameMs):0}  ({frameMs:0.0} ms, worst {worstMs:0.0} ms / 2 s)    Map lights on: {LightCuller.Active}/{LightCuller.Total}\n");
+                sb.Append($"FX lights: flash {FxLightBudget.Live(FxLightBudget.Kind.Flash)}/{FxLightBudget.Max[0]}  bullet {FxLightBudget.Live(FxLightBudget.Kind.Bullet)}/{FxLightBudget.Max[1]}  (skipped {FxLightBudget.Skipped})\n");
                 sb.Append($"Scene: {SceneManager.GetActiveScene().name}\n");
                 if (dir != null)
                 {

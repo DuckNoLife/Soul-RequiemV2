@@ -83,7 +83,7 @@ namespace SoulRequiem.Gameplay
         {
             if (armorHinted || Soaked || stunnedByWater || h.IsDead) return;
             armorHinted = true;
-            Hints.Show("Your blade barely bites. Soak it with a sluice valve first.", 3f);
+            Hints.Say("Your blade barely bites. Soak it with a sluice valve first.", 3f);
         }
 
         /// <summary>Ram not quenched for a long time -> repeat how to win (at most once every 25 seconds).</summary>
@@ -91,7 +91,7 @@ namespace SoulRequiem.Gameplay
         {
             if (Time.time < nextNudge || Time.time - lastQuench < 25f) return;
             nextNudge = Time.time + 25f;
-            Hints.Show("Lure it across a channel, then strike the glowing valve!", 4f);
+            Hints.Say("Lure it across a channel, then strike the glowing valve!", 4f);
         }
 
         // ------------------------------------------------------------------ wall probe / bounce direction
@@ -265,7 +265,7 @@ namespace SoulRequiem.Gameplay
             if (absorbed < overchargeAbsorb) return;
             absorbed = 0;
             overchargedUntil = Time.time + overchargeTime;
-            if (!overHinted) { overHinted = true; Hints.Show("It drinks its own ichor and surges! Wash the trails away with the sluices.", 3.5f); }
+            if (!overHinted) { overHinted = true; Hints.Say("It drinks its own ichor and surges! Wash the trails away with the sluices.", 3.5f); }
             StartCoroutine(ai.Flash(0.35f, new Color(0.6f, 1f, 0.4f)));
         }
 

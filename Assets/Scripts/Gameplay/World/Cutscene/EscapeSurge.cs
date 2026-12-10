@@ -127,7 +127,7 @@ namespace SoulRequiem.Gameplay
             }
             if (combat != null) combat.FacingOverride = Vector2.zero;
             if (ph != null) ph.Invulnerable = false;
-            Hints.Show(props.GetString("after_hint", ""), 5f);
+            Hints.Say(props.GetString("after_hint", ""), 5f);
             done = true;
         }
 

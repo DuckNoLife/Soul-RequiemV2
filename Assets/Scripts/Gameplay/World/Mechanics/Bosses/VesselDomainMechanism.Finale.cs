@@ -198,7 +198,7 @@ namespace SoulRequiem.Gameplay
             EndCutscene();
             actState = ActState.Idle;
             actMain = null;
-            Hints.Show("Absalom fled through the portal. Follow him.", 5f);
+            Hints.Say("Absalom fled through the portal. Follow him.", 5f);
         }
 
         private void BeginScene()

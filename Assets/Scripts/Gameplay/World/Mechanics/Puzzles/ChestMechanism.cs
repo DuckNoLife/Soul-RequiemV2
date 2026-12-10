@@ -14,7 +14,7 @@ namespace SoulRequiem.Gameplay
     ///   key_id ...     the chest HOLDS a key / key item (defined like KeyRing): opening it puts it in the inventory.
     ///   potions_max    + max flask charges (and refills that many). potions: extra flasks (max not raised).
     ///   skill_id       skill learned (empty: future use). The skill scroll POPS out of the chest and flies into Ren (PickupPop) before it is learned;
-    ///                  sets flag new_mantra; `skill_text` = line shown afterwards (default "A mantra scroll. Press {mantras} to attune it.").
+    ///                  sets flag new_mantra; `skill_text` = line shown afterwards (default "A mantra scroll."; how to attune it is the OnboardingCoach NEW MANTRA card).
     ///   sets           flag set on opening. text: line shown on opening. say: Ren's line after opening.
     /// Opened (flag "&lt;name&gt;_opened", saved per map) -> on map reload the chest sits on its open frame.
     /// </summary>
@@ -100,13 +100,13 @@ namespace SoulRequiem.Gameplay
             string text = Str("text", "");
             string give = Str("key_id", "");
             if (give.Length > 0) KeyRing.Give(Ctx.Flags, give, text);
-            else if (text.Length > 0) Hints.Show(text, Mathf.Max(4f, text.Length / 16f));
-            else if (max > 0) Hints.Show($"Inside: a flask. You can now carry {(combat != null ? combat.maxPotions : 0)} flasks.", 4f);
+            else if (text.Length > 0) Hints.Say(text, Mathf.Max(4f, text.Length / 16f));
+            else if (max > 0) Hints.Say($"Inside: a flask. You can now carry {(combat != null ? combat.maxPotions : 0)} flasks.", 4f);
             KeyRing.Say(player, Str("say", ""));
             if (learned)
             {
                 yield return new WaitForSeconds(2.8f);
-                Hints.Show(Str("skill_text", "A mantra scroll. Press {mantras} to attune it."), 6f);
+                Hints.Say(Str("skill_text", "A mantra scroll."), 6f);
             }
         }
 

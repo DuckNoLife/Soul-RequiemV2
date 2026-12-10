@@ -33,7 +33,7 @@ namespace SoulRequiem.Gameplay
             if (teach)
             {
                 taughtGrip = true;
-                Hints.Show("A sigil grips the floor beneath you. ROLL [" + GameInput.Label(GameAction.Roll) + "] the moment it flashes WHITE to slip free. If he throws you, get off the ink before the quills burst out!", 6f);
+                Hints.Say("A sigil grips the floor beneath you. ROLL [" + GameInput.Label(GameAction.Roll) + "] the moment it flashes WHITE to slip free. If he throws you, get off the ink before the quills burst out!", 6f);
                 yield return W(1.6f);
             }
             busyAnim = true;

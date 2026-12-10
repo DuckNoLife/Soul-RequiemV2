@@ -5,6 +5,8 @@
   <property name="flag_group" value="Map4_CatacombsOfNaming"/>
   <property name="mantra_seal_until" value="vessel_named"/>
   <property name="mantra_seal_text" value="Your mantras were torn out with the relics."/>
+  <property name="no_minimap" type="bool" value="true"/>
+  <property name="no_quest" type="bool" value="true"/>
  </properties>
  <tileset firstgid="1" source="../Tilesets/SR-void-main.tsx"/>
  <tileset firstgid="4142" source="../Tilesets/SR-void-props-sprites.tsx"/>

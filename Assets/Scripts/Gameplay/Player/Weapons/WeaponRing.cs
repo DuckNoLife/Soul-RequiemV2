@@ -75,7 +75,7 @@ namespace SoulRequiem.Gameplay
             f.Set(Flag(id));
             if (!announce) return;
             string msg = string.IsNullOrEmpty(line) ? $"Obtained: {w.displayName}." : line;
-            Hints.Show(msg + "  [Inventory]", Mathf.Max(5f, msg.Length / 15f));
+            Hints.Say(msg + "  [Inventory]", Mathf.Max(5f, msg.Length / 15f));
         }
 
         // ---- summary numbers for the inventory panel (0..1 to draw bars) -------------------------------------------------

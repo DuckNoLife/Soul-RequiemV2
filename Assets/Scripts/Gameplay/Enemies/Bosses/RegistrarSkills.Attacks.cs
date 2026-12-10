@@ -209,7 +209,7 @@ namespace SoulRequiem.Gameplay
             if (teach)
             {
                 taughtSweep = true;
-                Hints.Show("Nowhere to hide from this one. ROLL [" + GameInput.Label(GameAction.Roll) + "] straight through the beam!", 5f);
+                Hints.Say("Nowhere to hide from this one. ROLL [" + GameInput.Label(GameAction.Roll) + "] straight through the beam!", 5f);
                 yield return W(1.2f);
             }
             Vector2 o = new Vector2(Mathf.Clamp(PlayerFeet.x, page.xMin + 1f, page.xMax - 1f) * 0.3f + page.center.x * 0.7f, play.yMax + 0.15f);
@@ -414,7 +414,7 @@ namespace SoulRequiem.Gameplay
         private IEnumerator Backwards(float seconds)
         {
             DrillBoard.Finish("REVISED", new Color(1f, 0.55f, 0.75f));
-            Hints.Show("Your steps are written backwards! Every direction is reversed.", Mathf.Min(seconds, 4f));
+            Hints.Say("Your steps are written backwards! Every direction is reversed.", Mathf.Min(seconds, 4f));
             Sfx.Play("registrar_quill", PlayerFeet, 0.8f);
             SpriteVfx.Spawn("rf_confuse_ring", PlayerFeet, 0.9f, Layer, pOrder + 4, false, 14f);
             float t = 0f;

@@ -21,7 +21,7 @@ namespace SoulRequiem.Gameplay
         public override void Tick(Vector2 playerPos, bool inside)
         {
             bool near = Vector2.Distance(playerPos, Rect.center) < 0.7f;
-            if (near && !announced) { announced = true; Hints.Show("A brass dial. " + DialText(), 3f); }
+            if (near && !announced) { announced = true; Hints.Say("A brass dial. " + DialText(), 3f); }
             if (!near) announced = false;
         }
 
@@ -36,7 +36,7 @@ namespace SoulRequiem.Gameplay
                 Hints.Show(Str("text", "The dials click into place."), 3f);
                 Ctx.Flags.Set(Str("sets", Name));
             }
-            else Hints.Show(DialText(), 1.5f);
+            else Hints.Say(DialText(), 1.5f);
         }
 
         private List<DialMechanism> GroupMembers()

@@ -32,7 +32,7 @@ namespace SoulRequiem.Gameplay
         {
             // `requires` - the bell cannot be rung until the flags are set (e.g. the singers around the bell are cleared); shows `locked_text`
             string req = Str("requires", "");
-            if (req.Length > 0 && !Ctx.Flags.HasAll(req)) { Hints.Show(Str("locked_text", "The bell will not answer yet."), 2.5f); return; }
+            if (req.Length > 0 && !Ctx.Flags.HasAll(req)) { Hints.Say(Str("locked_text", "The bell will not answer yet."), 2.5f); return; }
             int note = Int("note", 1);
             SfxHooks.MechanismEvent(this, "toll", "bell_toll"); // sound
             Ctx.Run(Flash(Rect.center, note));
@@ -54,12 +54,12 @@ namespace SoulRequiem.Gameplay
                     return;
                 }
                 Ctx.BellProgress[group] = step;
-                Hints.Show($"The {nm} bell tolls. ({step}/{ans.Length})", 1.6f);
+                Hints.Say($"The {nm} bell tolls. ({step}/{ans.Length})", 1.6f);
             }
             else
             {
                 Ctx.BellProgress[group] = ans[0].Trim() == note.ToString() ? 1 : 0;
-                Hints.Show($"The {nm} bell clangs out of tune. Something stirs in the rafters.", 2.5f);
+                Hints.Say($"The {nm} bell clangs out of tune. Something stirs in the rafters.", 2.5f);
                 string fail = Str("fail_spawn", "");
                 if (!string.IsNullOrEmpty(fail) && Time.time >= Ctx.NextBellSpawn)
                 {

@@ -110,7 +110,7 @@ namespace SoulRequiem.Gameplay
                         bool on = t.InPool(Feet);
                         s.caught = on ? s.caught + dt : Mathf.Max(0f, s.caught - dt);
                         t.Boost = 1.2f + 1.2f * Mathf.Clamp01(s.caught / 0.35f);
-                        if (!searchHinted) { searchHinted = true; Hints.Show("The watchtowers are searching. Stay out of their light.", 3.5f); }
+                        if (!searchHinted) { searchHinted = true; Hints.Say("The watchtowers are searching. Stay out of their light.", 3.5f); }
                         if (s.caught >= Float("search_catch", 0.35f))
                         {
                             s.state = 3; s.t0 = now;
